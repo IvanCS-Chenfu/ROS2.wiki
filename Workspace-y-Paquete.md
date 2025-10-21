@@ -81,6 +81,15 @@ Con el fin de crear un paquete de C++, utilizaremos el siguiente comando.
 cd ~/<NOMBRE_DEL_WORKSPACE>/src
 ros2 pkg create <NOMBRE_DEL_PAQUETE> --build-type ament_cmake
 ```
+El paquete creado tendrá una forma parecida a la siguiente.
+
+<p align="center">
+   <img width="150" alt="image" src="https://github.com/user-attachments/assets/ce8ab64f-9e42-4385-8f49-5431f83b686a" />
+</p>
+
+Todos los nodos se encontrarán en el directorio ```/src```.
+
+
 
 Con el fin de crear un paquete de Python, utilizaremos el siguiente comando.
 
@@ -89,8 +98,20 @@ cd ~/<NOMBRE_DEL_WORKSPACE>/src
 ros2 pkg create <NOMBRE_DEL_PAQUETE> --build-type ament_python
 ```
 
-Aquí podemos ver una imagen de 2 paquetes creados dentro de un Workspace.
+El paquete creado tendrá una forma parecida a la siguiente.
 
-<img width="164" height="162" alt="image" src="https://github.com/user-attachments/assets/2e6660e2-7903-4150-a55d-6e3d383e4784" />
+<p align="center">
+   <img width="150" alt="image" src="https://github.com/user-attachments/assets/71e63fcb-7e50-4180-b994-93eee858bea6" />
+</p>
+
+Todos los nodos se encontrarán en el directorio ```/src```.
+
+Aquí podemos ver una imagen de 2 paquetes (```paquete_cpp``` y ```paquete_python```) creados dentro de un Workspace (```ros2_tutorial```).
+
+<p align="center">
+   <img width="150" alt="image" src="https://github.com/user-attachments/assets/2e6660e2-7903-4150-a55d-6e3d383e4784" />
+</p>
+
+Recuerda utilizar el comando [```source install/setup.bash```](#23-Compilar) al crearlos.
 
 ## 3.3. Compilar
