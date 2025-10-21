@@ -31,3 +31,38 @@ Para comprobar que se ha realizado en condiciones, podemos ejecutar el comando `
 
 # 2. Workspace
 ## 2.1. Qué Es
+Con el fin de organizarnos de la mejor manera, se crean distintos directorios (Workspaces) los cuales albergarán todos los paquetes de ROS2.
+Estos Workspaces, a parte de los paquetes, tendrán más directorios los cuales contendrán archivos necesarios para la ejecución de los nodos ROS2 internos de los paquetes.
+
+Para poder compilar nuestro Workspace (será necesario cuando se realicen cambios en los nodos internos), deberemos instalar el compilador ```colcon```. Para ello ejecutamos el siguiente comando.
+
+```bash
+sudo apt update
+sudo apt install python3-colcon-common-extensions
+```
+
+## 2.2. Creación
+Para crearlo, lo realizamos como si de un directorio se tratase. Será necesario que dentro de dicho directorio exista el directorio ```/src```, el cual contendrá todos los paquetes de ROS2.
+
+```bash
+mkdir <NOMBRE_DEL_WORKSPACE>
+cd <NOMBRE_DEL_WORKSPACE>
+mkdir src
+```
+
+## 2.3. Compilar
+
+Con el comando ```colcon build``` compilamos nuestro workspace. Este comando siempre se ejecutará en el Workspace, nunca en directorios internos ni externos. Esto creará dentro del Workspace los directorios ```/build```, ```/install``` y ```/log```.
+
+```bash
+cd ~/<NOMBRE_DEL_WORKSPACE>
+colcon build
+ls
+```
+
+Con el fin de instalar paquetes, nodos y archivos nuevos dentro de los paquetes, se ejecutará el siguiente comando.
+
+```bash
+cd ~/<NOMBRE_DEL_WORKSPACE>
+source install/setup.bash
+```
