@@ -104,7 +104,7 @@ El paquete creado tendrá una forma parecida a la siguiente.
    <img width="150" alt="image" src="https://github.com/user-attachments/assets/71e63fcb-7e50-4180-b994-93eee858bea6" />
 </p>
 
-Todos los nodos se encontrarán en el directorio ```/src```.
+Todos los nodos se encontrarán en el directorio ```/<NOMBRE_DEL_PAQUETE>``` que se encuentra dentro del paquete.
 
 Aquí podemos ver una imagen de 2 paquetes (```paquete_cpp``` y ```paquete_python```) creados dentro de un Workspace (```ros2_tutorial```).
 
@@ -115,3 +115,9 @@ Aquí podemos ver una imagen de 2 paquetes (```paquete_cpp``` y ```paquete_pytho
 Recuerda utilizar el comando [```source install/setup.bash```](#23-Compilar) al crearlos.
 
 ## 3.3. Compilar
+
+En del Workspace, si utilizando ```colcon build```, compilaremos todos los paquetes que se encuentren en su directorio ```/src```. Si queremos compilar solo un paquete escribiremos lo siguiente.
+
+```bash
+cd ~/<NOMBRE_DEL_WORKSPACE>
+```
