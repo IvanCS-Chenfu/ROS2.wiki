@@ -66,3 +66,31 @@ Con el fin de instalar paquetes, nodos y archivos nuevos dentro de los paquetes,
 cd ~/<NOMBRE_DEL_WORKSPACE>
 source install/setup.bash
 ```
+
+# 3. Paquete
+## 3.1. Qué Es
+Un paquete es el contenedor de todos los nodos de nuestra tarea. Es el directorio que se le introduce al robot con el fin de que realice la tarea dicha por sus nodos.
+
+## 3.2. Creación
+
+Los paquetes siempre se crearán dentro del directorio ```/src``` dentro del Workspace. Los paquetes pueden ser de dos tipos, paquetes de C++ o paquetes de Python. Crear un paquete C++ no significa que no pueda contener nodos escritos en Python en su interior (y en viceversa), la única diferencia es su método de compilación.
+
+Con el fin de crear un paquete de C++, utilizaremos el siguiente comando.
+
+```bash
+cd ~/<NOMBRE_DEL_WORKSPACE>/src
+ros2 pkg create <NOMBRE_DEL_PAQUETE> --build-type ament_cmake
+```
+
+Con el fin de crear un paquete de Python, utilizaremos el siguiente comando.
+
+```bash
+cd ~/<NOMBRE_DEL_WORKSPACE>/src
+ros2 pkg create <NOMBRE_DEL_PAQUETE> --build-type ament_python
+```
+
+Aquí podemos ver una imagen de 2 paquetes creados dentro de un Workspace.
+
+<img width="164" height="162" alt="image" src="https://github.com/user-attachments/assets/2e6660e2-7903-4150-a55d-6e3d383e4784" />
+
+## 3.3. Compilar
