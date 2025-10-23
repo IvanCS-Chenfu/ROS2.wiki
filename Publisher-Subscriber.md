@@ -28,11 +28,11 @@ Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nod
 
 En [este ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/paquete_python/publisher.py), nuestro nodo publicará mensajes tipo [```Twist```](https://github.com/IvanCS-Chenfu/ROS2/wiki/Tipos-de-Mensaje#311-Twist), pero se puede utilizar [todo tipo de mensajes](https://github.com/IvanCS-Chenfu/ROS2/wiki/Tipos-de-Mensaje). No olvides añadir las dependencias.
 
-Una vez creado el nodo y añadida la librería, creamos el objeto del publicador, marcando el tipo de mensaje (```Twist```), el nombre del tópico (```/nombre_topico/publisher```)  el tamaño del buffer (```10```).
+Una vez creado el nodo y añadida la librería, creamos el objeto del publicador, marcando el tipo de mensaje (```Twist```), el nombre del tópico (```/nombre_topico```)  el tamaño del buffer (```10```).
 
 ```python
 # Creamos el objeto del publicador añadiendo el tipo de mensaje, el tópico en el que se publicará y el tamaño del buffer.
-self.objeto_publisher = self.create_publisher(Twist,"/nombre_topico/publisher",10) 
+self.objeto_publisher = self.create_publisher(Twist,"/nombre_topico",10) 
 ```
 
 Crearemos el mensaje y le asignamos valores.
