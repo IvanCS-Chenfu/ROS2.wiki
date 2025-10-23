@@ -78,6 +78,8 @@ Si utilizamos el comando ```chmod +x <NOMBRE_SCRIPT>.py``` (siendo en el ejemplo
 
 ## 3.2. Paquete C++
 ## 3.3. Paquete Python
+Estos paquetes solo permiten nodos en Python.
+
 El script que observaremos es el de [nodo.py](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/paquete_python/nodo.py). Para instalar dicho nodo en el paquete (con el fin de poder utilizar los comandos de ROS2), editaremos al script [setup.py](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/setup.py). 
 
 En el apartado ```'console_scripts'``` dentro de ```entry_points``` dentro de ```setup```, añadiremos nuestro script. El formato será ```<NOMBRE_EJECUTABLE_ROS2> = <NOMBRE_PAQUETE>.<NOMBRE_SCRIPT>.main```, siendo ```main``` la función a llamar dentro del script. 
