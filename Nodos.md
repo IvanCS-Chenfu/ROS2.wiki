@@ -33,9 +33,7 @@ import rclpy
 from rclpy.node import Node
 ```
 
-Como nuestro nodo ahora depende de la librería ```rclpy```, hay que añadir esto en el archivo [package.xml](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/package.xml) como dependencia.
-
-Se tendrá que añadir la siguiente linea:
+Como nuestro nodo ahora depende de la librería ```rclpy```, hay que añadir la siguiente linea en el archivo [package.xml](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/package.xml) como dependencia.
 
 ```xml
 <depend>rclpy</depend>
