@@ -26,6 +26,12 @@ Para ver todos los tipos de mensaje utiliza el comando siguiente.
 ros2 interface list --only-msgs | grep geometry_msgs
 ```
 
+Para utilizar cualquier mensaje de tipo ```geometry_msgs```, hay que añadir la siguiente linea en el archivo [package.xml](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/package.xml) como dependencia.
+
+```xml
+<depend>geometry_msgs</depend>
+```
+
 ### [3.1.1. Twist](https://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/Twist.html)
 
 Este mensaje tiene 2 tipos de mensajes, ```linear``` y ```angular```.
