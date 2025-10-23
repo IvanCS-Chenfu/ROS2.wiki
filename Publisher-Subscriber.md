@@ -28,7 +28,7 @@ Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nod
 
 En [este ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/paquete_python/publisher.py), nuestro nodo publicará mensajes tipo [```Twist```](https://github.com/IvanCS-Chenfu/ROS2/wiki/Tipos-de-Mensaje#311-Twist), pero se puede utilizar [todo tipo de mensajes](https://github.com/IvanCS-Chenfu/ROS2/wiki/Tipos-de-Mensaje). No olvides añadir las dependencias.
 
-Una vez creado el nodo y añadida la librería, creamos el objeto del publicador, marcando el tipo de mensaje (```Twist```), el nombre del tópico (```/nombre_topico```)  el tamaño del buffer (```10```).
+Una vez creado el nodo y añadida la librería, creamos el objeto del publicador, marcando el tipo de mensaje (```Twist```), el nombre del tópico (```/nombre_topico```) y el tamaño del buffer (```10```).
 
 ```python
 # Creamos el objeto del publicador añadiendo el tipo de mensaje, el tópico en el que se publicará y el tamaño del buffer.
@@ -60,8 +60,29 @@ Para terminar, deberemos instalar en el script ```CMakeList.txt``` o ```setup.py
 
 ## 3.1. C++
 ## 3.2. Python
+Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos#3-Nodo-Python) de la misma forma que vimos en la página aterior. 
+
+En [este ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/paquete_python/subscriber.py), nuestro nodo obtendrá mensajes tipo [```Twist```](https://github.com/IvanCS-Chenfu/ROS2/wiki/Tipos-de-Mensaje#311-Twist), pero se puede utilizar [todo tipo de mensajes](https://github.com/IvanCS-Chenfu/ROS2/wiki/Tipos-de-Mensaje). No olvides añadir las dependencias.
+
+Una vez creado el nodo y añadida la librería, creamos el objeto del subscriptor, marcando el tipo de mensaje (```Twist```), el nombre del tópico (```/nombre_topico```), la función callback (```subscriber_callback```) y el tamaño del buffer (```10```).
+
+```python
+# Al crear el objeto del subscriptor, a parte de lo añadido en el publicador, deberemos añadir la función callback.
+# Esta función se llamará siempre que alguien publique algo en el tópico dado.
+self.objeto_subscriber = self.create_subscription(Twist,"/nombre_topico", self.subscriber_callback, 10) 
+```
+
+Finalmente crearemos la función callback la cual se llamará siempre que algún dato sea publicado en el tópico deseado.
+```python
+# Función Callback
+def subscriber_callback(self, msg: Twist):
+    self.get_logger().info(str(msg))
+```
+
+Para terminar, deberemos instalar en el script ```CMakeList.txt``` o ```setup.py``` (dependiendo del tipo de paquete) el nodo creado.
 
 # 4. RQT Graph
+Mostrar los 4 (u 8 si se puede entre paquetes) en rqt_graph.
 
 # 5. Comandos
 - ```ros2 topic bw <NOMBRE_TÓPICO>```:
