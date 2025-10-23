@@ -24,3 +24,27 @@
    - [3.3. Llamar Nodo](#33-Llamar-Nodo)
 
 - [4. Comandos](#4-Comandos)
+
+# 1. Tópico
+
+# 2. Publisher
+## 2.1. C++
+### 2.1.1. Código
+### 2.1.2. Paquete C++
+### 2.1.3. Paquete Python
+## 2.2. Python
+### 2.2.1. Código
+### 2.2.2. Paquete C++
+### 2.2.3. Paquete Python
+
+# 3. Subscriber
+## 3.1. C++
+### 3.1.1. Código
+### 3.1.2. Paquete C++
+### 3.1.3. Paquete Python
+## 3.2. Python
+### 3.2.1. Código
+### 3.2.2. Paquete C++
+### 3.2.3. Paquete Python
+
+#4 Comandos
