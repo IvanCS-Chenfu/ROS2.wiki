@@ -2,7 +2,7 @@
 - [1. Para Qué Sirven Los Mensajes](#1-Para-Qué-Sirven-Los-Mensajes)
 
 - [2. Observar El Mensaje Usado](#2-Observar-El-Mensaje-Usado)
- 
+
 - [3. Tipos](#3-Tipos)
    - [3.1. Geometry Msgs](#31-Geometry-Msgs)
 
@@ -10,6 +10,18 @@
 # 1. Para Qué Sirven Los Mensajes
 
 # 2. Observar El Mensaje Usado
+
+Una vez elegido el mensaje que vamos a utilizar, querremos ver los tipos de datos que conforman dicho mensaje. Para ello utilizamos el siguiente comando:
+```bash
+ros2 interface show <TIPO_DE_MENSAJE>
+```
+Por ejemplo, si ```<TIPO_DE_MENSAJE>``` = ```geometry_msgs/msg/Twist``` podremos ver algo como lo de la siguiente imagen.
+
+<p align="center">
+   <img width="600"  alt="image" src="https://github.com/user-attachments/assets/e2fdc8dc-441e-4727-a345-1128679f53fa" />
+</p>
+
+
 
 # 3. Tipos
 Con el fin de saber todos los mensajes que tenemos instalados los cuales podemos utilizar, utiliza el comando siguiente:
