@@ -52,6 +52,14 @@ Este mensaje tiene 2 tipos de mensajes, ```linear``` y ```angular```.
 
 - ```angular```: Es el nombre un mensaje de tipo [```Vector3```](#312-Vector3). Para acceder a este tipo de mensaje se hace de la siguiente manera: ```<VARIABLE_TWIST>.angular```.
 
+En Python y en C++ se añaden la librería de esta manera:
+```python
+from geometry_msgs.msg import Twist
+```
+```cpp
+#include <geometry_msgs/msg/Twist.h>
+```
+
 ### [3.1.2. Vector3](https://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/Vector3.html)
 
 Este mensaje tiene 3 tipos de mensajes ```x```, ```y``` y ```z```. 
@@ -59,3 +67,11 @@ Este mensaje tiene 3 tipos de mensajes ```x```, ```y``` y ```z```.
 - ```x```: Es el nombre de un mensaje tipo ```float64```. Para acceder a este tipo de mensaje se hace de la siguiente manera: ```<VARIABLE_VECTOR3>.x```.
 - ```y```: Es el nombre de un mensaje tipo ```float64```. Para acceder a este tipo de mensaje se hace de la siguiente manera: ```<VARIABLE_VECTOR3>.y```.
 - ```z```: Es el nombre de un mensaje tipo ```float64```. Para acceder a este tipo de mensaje se hace de la siguiente manera: ```<VARIABLE_VECTOR3>.z```.
+
+En Python y en C++ se añaden la librería de esta manera:
+```python
+from geometry_msgs.msg import Vector3
+```
+```cpp
+#include <geometry_msgs/msg/vector3.hpp>
+```
