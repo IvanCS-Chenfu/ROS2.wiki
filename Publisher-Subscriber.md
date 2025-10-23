@@ -11,7 +11,9 @@
    - [3.2. Python](#32-Python)
    - [3.3. Llamar Nodo](#33-Llamar-Nodo)
 
-- [4. Comandos](#4-Comandos)
+- [4. RQT Graph](#4-RQT-Graph)
+
+- [5. Comandos](#5-Comandos)
 
 # 1. Tópico
 Pa enviar mensajes blablabla
@@ -59,5 +61,15 @@ Para terminar, deberemos instalar en el script ```CMakeList.txt``` o ```setup.py
 ## 3.1. C++
 ## 3.2. Python
 
-# 4. Comandos
+# 4. RQT Graph
+
+# 5. Comandos
+- ```ros2 topic bw <NOMBRE_TÓPICO>```:
+- ```ros2 topic delay <NOMBRE_TÓPICO>```:
+- ```ros2 topic echo <NOMBRE_TÓPICO>```: Muestra por pantalla lo que se está publicando en dicho tópico.
+- ```ros2 topic find <TIPO_MENSAJE>```: Muestra una lista de todos los tópicos que utilizan dicho mensaje.
+- ```ros2 topic hz <NOMBRE_TÓPICO>```: 
+- ```ros2 topic info <NOMBRE_TÓPICO>```: Muestra el tipo de mensaje usado en el tópico y el número de publishers y subscribers que lo utilizan.
 - ```ros2 topic list```: Muestra la lista con los nombres de todos los tópicos activos.
+- ```ros2 topic pub <NOMBRE_TÓPICO> <MENSAJE>```: Publica un mensaje dado en el tópico deseado.
+- ```ros2 topic type <NOMBRE_TÓPICO>```: Muestra el tipo de mensaje usado en el tópico.
