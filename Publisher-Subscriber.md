@@ -33,7 +33,8 @@
 ### 2.1.2. Paquete C++
 ### 2.1.3. Paquete Python
 ## 2.2. Python
-Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos#3-Nodo-Python) de la misma forma que vimos en la página aterior.
+Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos#3-Nodo-Python) de la misma forma que vimos en la página aterior. En este ejemplo, nuestro nodo publicará mensajes tipo [```Twist```](https://github.com/IvanCS-Chenfu/ROS2/wiki/Tipos-de-Mensaje#311-Twist)
+
 ### 2.2.1. Código
 ### 2.2.2. Paquete C++
 ### 2.2.3. Paquete Python
