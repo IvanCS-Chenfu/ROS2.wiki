@@ -1,13 +1,16 @@
 # Índice
 - [1. Qué Es](#1-Qué-Es)
+
 - [2. Nodo C++](#2-Nodo-C)
    - [2.1. Código](#21-Código) 
    - [2.2. Paquete C++](#22-Paquete-C)
    - [2.3. Paquete Python](#23-Paquete-Python)
+
 - [3. Nodo Python](#3-Nodo-Python)
    - [3.1. Código](#31-Código) 
    - [3.2. Paquete C++](#32-Paquete-C)
    - [3.3. Paquete Python](#33-Paquete-Python)
+
 - [4. Comandos](#4-Comandos)
 
 # 1. Qué Es
