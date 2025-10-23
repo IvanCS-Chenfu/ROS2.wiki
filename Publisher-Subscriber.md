@@ -1,7 +1,7 @@
 # Índice
 - [1. Tópico](#1-Tópico)
 
-- [2. Publisher](#2-Pubisher)
+- [2. Publisher](#2-Publisher)
    - [2.1. C++](#21-C++)
         - [2.1.1. Código](#211-Código)
         - [2.1.2. Paquete C++](#212-Paquete-C)
