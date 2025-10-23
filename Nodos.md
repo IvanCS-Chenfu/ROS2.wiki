@@ -12,7 +12,8 @@
 # 1. Qué Es
 # 2. Nodo C++
 ## 2.1. Explicación
-c## 2.3. Paquete Python
+## 2.2. Paquete C++
+## 2.3. Paquete Python
 # 3. Nodo Python
 ## 3.1. Explicación
 ## 3.2. Paquete C++
