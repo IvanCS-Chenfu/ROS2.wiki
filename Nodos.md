@@ -4,7 +4,6 @@
 - [2. Nodo C++](#2-Nodo-C)
    - [2.1. Código](#21-Código) 
    - [2.2. Paquete C++](#22-Paquete-C)
-   - [2.3. Paquete Python](#23-Paquete-Python)
 
 - [3. Nodo Python](#3-Nodo-Python)
    - [3.1. Código](#31-Código) 
@@ -17,7 +16,6 @@
 # 2. Nodo C++
 ## 2.1. Código
 ## 2.2. Paquete C++
-## 2.3. Paquete Python
 # 3. Nodo Python
 ## 3.1. Código
 En cada nodo de Python deveremos poner el siguiente comentario al principio indicando el entorno ```python3```.
