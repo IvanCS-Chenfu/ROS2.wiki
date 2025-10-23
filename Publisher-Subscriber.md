@@ -20,9 +20,7 @@ El topico puede ser absoluto o relativo blablabla
 
 # 2. Publisher
 ## 2.1. C++
-### 2.1.1. Código
-### 2.1.2. Paquete C++
-### 2.1.3. Paquete Python
+
 ## 2.2. Python
 Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos#3-Nodo-Python) de la misma forma que vimos en la página aterior. 
 
@@ -57,13 +55,8 @@ self.objeto_publisher.publish(msg)  # Publicamos el mensaje tipo Twist en el tó
 Para terminar, deberemos instalar en el script ```CMakeList.txt``` o ```setup.py``` (dependiendo del tipo de paquete) el nodo creado.
 
 # 3. Subscriber
+
 ## 3.1. C++
-### 3.1.1. Código
-### 3.1.2. Paquete C++
-### 3.1.3. Paquete Python
 ## 3.2. Python
-### 3.2.1. Código
-### 3.2.2. Paquete C++
-### 3.2.3. Paquete Python
 
 # 4. Comandos
