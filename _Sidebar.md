@@ -2,7 +2,7 @@
    - [Instalación]()
    - [Workspace y Paquete](https://github.com/IvanCS-Chenfu/ROS2/wiki/Workspace-y-Paquete)
    - [Nodos](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos)
-   - [Tipos de Mensaje]()
+   - [Tipos de Mensaje](https://github.com/IvanCS-Chenfu/ROS2/wiki/Tipos-de-Mensaje)
    - [Publisher/Subscriber](https://github.com/IvanCS-Chenfu/ROS2/wiki/Publisher-Subscriber)
    - [Servicio/Cliente]()
    - [Acciones]()
