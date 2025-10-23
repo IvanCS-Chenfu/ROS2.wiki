@@ -1,1 +1,43 @@
-asd
+# Índice
+- [1. Para Qué Sirven Los Mensajes](#1-Para-Qué-Sirven-Los-Mensajes)
+
+- [2. Observar El Mensaje Usado](#2-Observar-El-Mensaje-Usado)
+ 
+- [3. Tipos](#3-Tipos)
+   - [3.1. Geometry Msgs](#31-Geometry-Msgs)
+
+
+# 1. Para Qué Sirven Los Mensajes
+
+# 2. Observar El Mensaje Usado
+
+# 3. Tipos
+Con el fin de saber todos los mensajes que tenemos instalados los cuales podemos utilizar, utiliza el comando siguiente:
+
+```bash
+ros2 interface list --only-msgs
+```
+
+## 3.1. Geometry Msgs
+
+Para ver todos los tipos de mensaje utiliza el comando siguiente.
+
+```bash
+ros2 interface list --only-msgs | grep geometry_msgs
+```
+
+### [3.1.1. Twist](https://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/Twist.html)
+
+Este mensaje tiene 2 tipos de mensajes, ```linear``` y ```angular```.
+
+- ```linear```: Es el nombre un mensaje de tipo ```[Vector3](#312-Vector3)```. Para acceder a este tipo de mensaje se hace de la siguiente manera: ```<VARIABLE_TWIST>.linear```.
+
+- ```angular```: Es el nombre un mensaje de tipo ```[Vector3](#312-Vector3)```. Para acceder a este tipo de mensaje se hace de la siguiente manera: ```<VARIABLE_TWIST>.angular```.
+
+### [3.1.2. Vector3](https://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/Vector3.html)
+
+Este mensaje tiene 3 tipos de mensajes ```x```, ```y``` y ```z```. 
+
+- ```x```: Es el nombre de un mensaje tipo ```float64```. Para acceder a este tipo de mensaje se hace de la siguiente manera: ```<VARIABLE_VECTOR3>.x```.
+- ```y```: Es el nombre de un mensaje tipo ```float64```. Para acceder a este tipo de mensaje se hace de la siguiente manera: ```<VARIABLE_VECTOR3>.y```.
+- ```z```: Es el nombre de un mensaje tipo ```float64```. Para acceder a este tipo de mensaje se hace de la siguiente manera: ```<VARIABLE_VECTOR3>.z```.
