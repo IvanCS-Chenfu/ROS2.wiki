@@ -103,4 +103,5 @@ ros2 run <NOMBRE_PAQUETE> <NOMBRE_EJECUTABLE_ROS2>
 ```
 
 Una vez instalados los nodos podemos utilizar en la terminal los comandos empezados por ```ros2 node```.
+- ```ros2 node info <NOMBRE_NODO>```: Muestra información del nodo (publishers, subscribers, sevicios, acciones...).
 - ```ros2 node list```: muestra el nombre de todos los nodos activos.
