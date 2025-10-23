@@ -77,10 +77,53 @@ Si utilizamos el comando ```chmod +x <NOMBRE_SCRIPT>.py``` (siendo en el ejemplo
 </p>
 
 ## 3.2. Paquete C++
+El script que observaremos es el de [nodo.py](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/src/nodo.py). Para instalar dicho nodo en el paquete (con el fin de poder utilizar los comandos de ROS2), editaremos los scripts [package.xml](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/package.xml) y [CMakeLists.txt](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/CMakeLists.txt).
+
+Esto se puede realizar de dos formas:
+
+- Sencillo
+En el archivo CMakeLists.txt añade lo siguiente:
+
+```CMake
+install(PROGRAMS
+  <PATH_SCRIPT1>.py
+  <PATH_SCRIPT2>.py
+  <PATH_SCRIPT3>.py
+  DESTINATION lib/${PROJECT_NAME}
+)
+```
+
+Los ```<PATH_SCRIPT>.py``` empiezan dentro del paquete, por ejemplo, ```src/nodo.py```
+
+- Complejo pero más fiable.
+Creamos un directorio dentro del paquete con el mismo nombre del paquete. En ese directorio introduciremos todos los scripts de Python y añadiremos uno más llamado ```__init__.py``` el cual se encontrará vacío.
+
+En el archivo package.xml añadiremos la siguiente linea:
+```xml
+<buildtool_depend>ament_cmake_python</buildtool_depend>
+```
+
+En el archivo CMakeLists.txt añadiremos lo siguiente:
+Con el fin de añadir la dependencia anterior y la dependencia ```rclpy```.
+```CMake
+find_package(rclpy REQUIRED)
+find_package(ament_cmake_python REQUIRED)
+```
+
+Al igual que en el otro método, instalaremos los scripts de Python.
+```CMake
+install(PROGRAMS
+  <NOMBRE_PAQUETE>/<NOMBRE_SCRIPT1>.py
+  <NOMBRE_PAQUETE>/<NOMBRE_SCRIPT2>.py
+  <NOMBRE_PAQUETE>/<NOMBRE_SCRIPT3>.py
+  DESTINATION lib/${PROJECT_NAME}
+)
+```
+
 ## 3.3. Paquete Python
 Estos paquetes solo permiten nodos en Python.
 
-El script que observaremos es el de [nodo.py](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/paquete_python/nodo.py). Para instalar dicho nodo en el paquete (con el fin de poder utilizar los comandos de ROS2), editaremos al script [setup.py](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/setup.py). 
+El script que observaremos es el de [nodo.py](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/paquete_python/nodo.py). Para instalar dicho nodo en el paquete (con el fin de poder utilizar los comandos de ROS2), editaremos el script [setup.py](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/setup.py). 
 
 En el apartado ```'console_scripts'``` dentro de ```entry_points``` dentro de ```setup```, añadiremos nuestro script. El formato será ```<NOMBRE_EJECUTABLE_ROS2> = <NOMBRE_PAQUETE>.<NOMBRE_SCRIPT>.main```, siendo ```main``` la función a llamar dentro del script. 
 
