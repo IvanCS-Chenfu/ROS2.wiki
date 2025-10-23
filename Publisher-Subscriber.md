@@ -35,7 +35,7 @@ Una vez creado el nodo y añadida la librería, creamos el objeto del publicador
 self.objeto_publisher = self.create_publisher(Twist,"/nombre_topico/publisher",10) 
 ```
 
-Crearemos el mensaje y le asignamos valores
+Crearemos el mensaje y le asignamos valores.
 
 ```python
 msg = Twist()   # Creamos el mensaje tipo Twist.
