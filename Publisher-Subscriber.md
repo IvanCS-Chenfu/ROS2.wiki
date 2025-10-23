@@ -60,3 +60,4 @@ Para terminar, deberemos instalar en el script ```CMakeList.txt``` o ```setup.py
 ## 3.2. Python
 
 # 4. Comandos
+- ```ros2 topic list```: Muestra la lista con los nombres de todos los tópicos activos.
