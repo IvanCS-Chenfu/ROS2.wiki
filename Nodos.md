@@ -33,6 +33,14 @@ import rclpy
 from rclpy.node import Node
 ```
 
+Como nuestro nodo ahora depende de la librería ```rclpy```, hay que añadir esto en el archivo [package.xml](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/package.xml) como dependencia.
+
+Se tendrá que añadir la siguiente linea:
+
+```xml
+<depend>rclpy</depend>
+```
+
 Utilizaremos la función ```Node``` para crear una clase la cual nos ayude a inicializar el nodo dándole un nombre.
 
 ```python
