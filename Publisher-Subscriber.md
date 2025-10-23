@@ -47,4 +47,4 @@
 ### 3.2.2. Paquete C++
 ### 3.2.3. Paquete Python
 
-#4 Comandos
+# 4. Comandos
