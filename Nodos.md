@@ -15,11 +15,74 @@
 # 1. Qué Es
 # 2. Nodo C++
 ## 2.1. Código
+
+En primer lugar importaremos la librería de ROS2 para nodos de C++ ```rclcpp```.
+```cpp
+#include "rclcpp/rclcpp.hpp"
+```
+Como nuestro nodo ahora depende de la librería ```rclcpp```, hay que añadir la siguiente linea en el archivo [package.xml](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/package.xml) como dependencia.
+
+```xml
+<depend>rclcpp</depend>
+```
+
+Utilizaremos la función ```Node``` para crear una clase la cual nos ayude a inicializar el nodo dándole un nombre.
+```cpp
+class Clase_Nodo : public rclcpp::Node      // Clase que creamos heredando una clase de rclcpp
+{
+    public:
+        Clase_Nodo() : rclcpp::Node("nombre_nodo_cpp")      // Aquí insertamos el nombre del nodo
+        {
+            RCLCPP_INFO(this->get_logger(), "Bamboleirlo");
+            // Inicializar Variables
+        }
+    private:
+        // Funciones Implementables
+};
+```
+
+Finlamente en la fución ```main``` de nuestro programa se iniciará ROS2, se creará el objeto del nodo (el cual será necesario en un futuro para realizar operaciones de ROS2) y se cerrará ROS2. Queremos que el nodo se mantenga "vivo" para que esté realizando siempre su acción, por ello utilizaremos la función ```spin```.
+
+```cpp
+int main(int argc, char * argv[])
+{
+    rclcpp::init(argc, argv);       // Inicia ROS2
+
+    rclcpp::spin(std::make_shared<Clase_Nodo>());   // Hace  que al llamar al nodo en la terminal, este no se cierre a menos que se pulse ctr+c
+
+    rclcpp::shutdown();             // Cierra ROS2
+    return 0;
+}
+```
+
 ## 2.2. Paquete C++
+Los nodos escritos en C++ solo se pueden instalar en paquetes con el archivo CMakeLists.txt.
+Ya añadida la dependencia ```rclcpp``` en el script package.xml, hay que introducirla en el archivo [CMakeLists.txt](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/CMakeLists.txt).
+
+```CMake
+find_package(rclcpp REQUIRED)
+```
+
+Crearemos cada ejecutable de ROS2 de la siguiente forma:
+
+```CMake
+add_executable(<NOMBRE_EJECUTABLE_ROS2> <PATH_SCRIPT>.cpp)
+ament_target_dependencies(NOMBRE_EJECUTABLE_ROS2 <DEPENDENCIA1> <DEPENDENCIA2> <DEPENDENCIA3>)
+
+install(TARGETS
+  <NOMBRE_EJECUTABLE_ROS2_1> 
+  <NOMBRE_EJECUTABLE_ROS2_2> 
+  <NOMBRE_EJECUTABLE_ROS2_3> 
+  DESTINATION lib/${PROJECT_NAME})
+```
+
+Los ```<PATH_SCRIPT>.cpp``` empiezan dentro del paquete, por ejemplo, ```src/nodo.cpp```.
+
+En [este ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/src/nodo.cpp), el ejecutable ```cpp_node``` solo tiene la dependencia ```rclcpp```.
+
 # 3. Nodo Python
 ## 3.1. Código
-En cada nodo de Python deveremos poner el siguiente comentario al principio indicando el entorno ```python3```.
-
+En cada nodo de Python deveremos poner el siguiente comentario al principio indicando el entorno ```python3```. 
 ```python
 #!/usr/bin/env python3
 ```
@@ -55,7 +118,7 @@ def main(args=None):
     rclpy.init(args=args)       # Inicia ROS2
     
     objeto_nodo = Clase_Nodo()  # Creamos el objeto del Nodo
-    rclpy.spin(objeto_nodo)     # Hace  que al llamar al nodo en la terminal, este no se cierre a menos que se pulte ctr+c
+    rclpy.spin(objeto_nodo)     # Hace  que al llamar al nodo en la terminal, este no se cierre a menos que se pulse ctr+c
 
     rclpy.shutdown()            # Cierra ROS2
 
