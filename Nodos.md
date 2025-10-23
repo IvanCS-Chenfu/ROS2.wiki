@@ -40,19 +40,33 @@ class Clase_Nodo(Node):             # Clase que creamos heredando una clase de r
         self.get_logger().info("Baboleiro")
 ```
 
-Finlamente en la fución ```main``` de nuestro programa se iniciará ROS2, se creará el objeto del nodo (el cual será necesario en un futuro para realizar operaciones de ROS2) y se cerrará ROS2.
+Finlamente en la fución ```main``` de nuestro programa se iniciará ROS2, se creará el objeto del nodo (el cual será necesario en un futuro para realizar operaciones de ROS2) y se cerrará ROS2. Queremos que el nodo se mantenga "vivo" para que esté realizando siempre su acción, por ello utilizaremos la función ```spin```.
 
 ```python
 def main(args=None):
     rclpy.init(args=args)       # Inicia ROS2
     
     objeto_nodo = Clase_Nodo()  # Creamos el objeto del Nodo
-    
+    rclpy.spin(objeto_nodo)     # Hace  que al llamar al nodo en la terminal, este no se cierre a menos que se pulte ctr+c
+
     rclpy.shutdown()            # Cierra ROS2
 
 if __name__ == '__main__':
     main()
 ```
+
+Una vez programado el nodo, tienes que volver ejecutable el archivo .python.
+Si observamos el archivo con el comando ```ls```, lo vemos en blanco. Eso significa que no es un ejecutable.
+
+<p align="center">
+   <img width="100" alt="image" src="https://github.com/user-attachments/assets/8de79837-9dc5-43ea-afa8-735efc2af24e" />
+</p>
+
+Si utilizamos el comando ```chmod +x <NOMBRE_SCRIPT>.py``` (siendo en el ejemplo ```<NOMBRE_SCRIPT>.py``` = ```nodo.py```) veremos que con el comando ```ls```, el archivo ha cambiado a color verde.
+
+<p align="center">
+   <img width="100" alt="image" src="https://github.com/user-attachments/assets/293eace9-0f44-4341-beae-944375532fc3" />
+</p>
 
 ## 3.2. Paquete C++
 ## 3.3. Paquete Python
