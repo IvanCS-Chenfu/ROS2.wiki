@@ -81,7 +81,8 @@ El script que observaremos es el de [nodo.py](https://github.com/IvanCS-Chenfu/R
 
 Esto se puede realizar de dos formas:
 
-- Sencillo
+- Sencillo.
+
 En el archivo CMakeLists.txt añade lo siguiente:
 
 ```CMake
@@ -96,6 +97,7 @@ install(PROGRAMS
 Los ```<PATH_SCRIPT>.py``` empiezan dentro del paquete, por ejemplo, ```src/nodo.py```
 
 - Complejo pero más fiable.
+
 Creamos un directorio dentro del paquete con el mismo nombre del paquete. En ese directorio introduciremos todos los scripts de Python y añadiremos uno más llamado ```__init__.py``` el cual se encontrará vacío.
 
 En el archivo package.xml añadiremos la siguiente linea:
@@ -105,6 +107,7 @@ En el archivo package.xml añadiremos la siguiente linea:
 
 En el archivo CMakeLists.txt añadiremos lo siguiente:
 Con el fin de añadir la dependencia anterior y la dependencia ```rclpy```.
+
 ```CMake
 find_package(rclpy REQUIRED)
 find_package(ament_cmake_python REQUIRED)
