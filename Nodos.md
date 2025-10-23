@@ -8,6 +8,7 @@
    - [3.1. Código](#31-Código) 
    - [3.2. Paquete C++](#32-Paquete-C)
    - [3.3. Paquete Python](#33-Paquete-Python)
+- [4. Comandos](#4-Comandos)
 
 # 1. Qué Es
 # 2. Nodo C++
@@ -70,4 +71,19 @@ Si utilizamos el comando ```chmod +x <NOMBRE_SCRIPT>.py``` (siendo en el ejemplo
 
 ## 3.2. Paquete C++
 ## 3.3. Paquete Python
-El script que observaremos es el de [nodo.py](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/paquete_python/nodo.py).
+El script que observaremos es el de [nodo.py](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/paquete_python/nodo.py). Para instalar dicho nodo en el paquete (con el fin de poder utilizar los comandos de ROS2), editaremos al script [setup.py](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/setup.py). 
+
+En el apartado ```'console_scripts'``` dentro de ```entry_points``` dentro de ```setup```, añadiremos nuestro script. El formato será ```<NOMBRE_EJECUTABLE_ROS2> = <NOMBRE_PAQUETE>.<NOMBRE_SCRIPT>.main```, siendo ```main``` la función a llamar dentro del script. 
+
+```python
+entry_points={
+        'console_scripts': [
+            "python_node = paquete_python.nodo:main"
+        ],
+    },
+)
+```
+
+# 4. Comandos
+Una vez instalados los nodos podemos utilizar en la terminal los comandos empezados por ```ros2 node```.
+- ```ros2 node list```: muestra el nombre de todos los nodos activos.
