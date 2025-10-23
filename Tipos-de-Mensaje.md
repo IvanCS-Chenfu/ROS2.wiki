@@ -30,9 +30,9 @@ ros2 interface list --only-msgs | grep geometry_msgs
 
 Este mensaje tiene 2 tipos de mensajes, ```linear``` y ```angular```.
 
-- ```linear```: Es el nombre un mensaje de tipo ```[Vector3](#312-Vector3)```. Para acceder a este tipo de mensaje se hace de la siguiente manera: ```<VARIABLE_TWIST>.linear```.
+- ```linear```: Es el nombre un mensaje de tipo [```Vector3```](#312-Vector3). Para acceder a este tipo de mensaje se hace de la siguiente manera: ```<VARIABLE_TWIST>.linear```.
 
-- ```angular```: Es el nombre un mensaje de tipo ```[Vector3](#312-Vector3)```. Para acceder a este tipo de mensaje se hace de la siguiente manera: ```<VARIABLE_TWIST>.angular```.
+- ```angular```: Es el nombre un mensaje de tipo [```Vector3```](#312-Vector3). Para acceder a este tipo de mensaje se hace de la siguiente manera: ```<VARIABLE_TWIST>.angular```.
 
 ### [3.1.2. Vector3](https://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/Vector3.html)
 
