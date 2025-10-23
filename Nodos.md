@@ -84,6 +84,14 @@ entry_points={
 )
 ```
 
+Recuerda realizar el ```colcon build``` y el ```source install/setup.bash```
+
 # 4. Comandos
+Para llamar a un ejecutable de ROS2, escribiremos el siguiente comando en la terminal.
+
+```bash
+ros2 run <NOMBRE_PAQUETE> <NOMBRE_EJECUTABLE_ROS2>
+```
+
 Una vez instalados los nodos podemos utilizar en la terminal los comandos empezados por ```ros2 node```.
 - ```ros2 node list```: muestra el nombre de todos los nodos activos.
