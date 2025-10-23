@@ -18,3 +18,4 @@
 ## 3.1. Explicación
 ## 3.2. Paquete C++
 ## 3.3. Paquete Python
+El script que observaremos es el de [nodo.py](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/paquete_python/nodo.py).
