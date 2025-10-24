@@ -17,7 +17,7 @@
 ## 2.1. Código
 
 En primer lugar importaremos la librería de ROS2 para nodos de C++ ```rclcpp```.
-```cpp
+```c
 #include "rclcpp/rclcpp.hpp"
 ```
 Como nuestro nodo ahora depende de la librería ```rclcpp```, hay que añadir la siguiente linea en el archivo [package.xml](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/package.xml) como dependencia.
@@ -27,7 +27,7 @@ Como nuestro nodo ahora depende de la librería ```rclcpp```, hay que añadir la
 ```
 
 Utilizaremos la función ```Node``` para crear una clase la cual nos ayude a inicializar el nodo dándole un nombre.
-```cpp
+```c
 class Clase_Nodo : public rclcpp::Node      // Clase que creamos heredando una clase de rclcpp
 {
     public:
@@ -43,7 +43,7 @@ class Clase_Nodo : public rclcpp::Node      // Clase que creamos heredando una c
 
 Finlamente en la fución ```main``` de nuestro programa se iniciará ROS2, se creará el objeto del nodo (el cual será necesario en un futuro para realizar operaciones de ROS2) y se cerrará ROS2. Queremos que el nodo se mantenga "vivo" para que esté realizando siempre su acción, por ello utilizaremos la función ```spin```.
 
-```cpp
+```c
 int main(int argc, char * argv[])
 {
     rclcpp::init(argc, argv);       // Inicia ROS2
