@@ -4,12 +4,10 @@
 - [2. Publisher](#2-Publisher)
    - [2.1. C++](#21-C)
    - [2.2. Python](#22-Python)
-   - [2.3. Llamar Nodo](#23-Llamar-Nodo)
 
 - [3. Subscriber](#3-Subscriber)
    - [3.1. C++](#31-C)
    - [3.2. Python](#32-Python)
-   - [3.3. Llamar Nodo](#33-Llamar-Nodo)
 
 - [4. RQT Graph](#4-RQT-Graph)
 
