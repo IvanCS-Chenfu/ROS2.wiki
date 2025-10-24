@@ -22,7 +22,7 @@ El topico puede ser absoluto o relativo blablabla
 
 # 2. Publisher
 ## 2.1. C++
-Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos#2-Nodo-C++) de la misma forma que vimos en la página aterior. 
+Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos#2-Nodo-C) de la misma forma que vimos en la página aterior. 
 
 En [este ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/src/publisher.cpp), nuestro nodo publicará mensajes tipo [```Twist```](https://github.com/IvanCS-Chenfu/ROS2/wiki/Tipos-de-Mensaje#311-Twist), pero se puede utilizar [todo tipo de mensajes](https://github.com/IvanCS-Chenfu/ROS2/wiki/Tipos-de-Mensaje). No olvides añadir las dependencias.
 
@@ -97,7 +97,37 @@ Para terminar, deberemos instalar en el script ```CMakeList.txt``` o ```setup.py
 # 3. Subscriber
 
 ## 3.1. C++
+
+Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos#2-Nodo-C) de la misma forma que vimos en la página aterior. 
+
+En [este ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/src/subscriber.cpp), nuestro nodo obtendrá mensajes tipo [```Twist```](https://github.com/IvanCS-Chenfu/ROS2/wiki/Tipos-de-Mensaje#311-Twist), pero se puede utilizar [todo tipo de mensajes](https://github.com/IvanCS-Chenfu/ROS2/wiki/Tipos-de-Mensaje). No olvides añadir las dependencias.
+
+Una vez creado el nodo y añadida la librería, creamos el objeto del subscriptor en la parte ```private:``` de la clase.
+```c
+rclcpp::Subscription<geometry_msgs::msg::Twist>::SharedPtr objeto_subscriber;   // Creamos el objeto del subscriptor.
+```
+
+Añadiremos al objeto el tipo de mensaje (```<geometry_msgs::msg::Twist>```), el nombre del tópico (```/nombre_topico```), la función callback (```subscriber_callback```) y el tamaño del buffer (```10```).
+
+```python
+// Al crear el objeto del subscriptor, a parte de lo añadido en el publicador, deberemos añadir la función callback.
+// Esta función se llamará siempre que alguien publique algo en el tópico dado.
+objeto_subscriber = this->create_subscription<geometry_msgs::msg::Twist>
+("/nombre_topico", 10, std::bind(&Clase_Subscriber::subscriber_callback, this, std::placeholders::_1));
+```
+
+Finalmente crearemos la función callback la cual se llamará siempre que algún dato sea publicado en el tópico deseado.
+```python
+void subscriber_callback(const geometry_msgs::msg::Twist msg)
+{
+RCLCPP_INFO(this->get_logger(), "%f,%f,%f,%f,%f,%f",msg.linear.x,msg.linear.y,msg.linear.z,msg.angular.x,msg.angular.y,msg.angular.z);
+}
+```
+
+Para terminar, deberemos instalar en el script ```CMakeList.txt``` el nodo creado.
+
 ## 3.2. Python
+
 Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos#3-Nodo-Python) de la misma forma que vimos en la página aterior. 
 
 En [este ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/paquete_python/subscriber.py), nuestro nodo obtendrá mensajes tipo [```Twist```](https://github.com/IvanCS-Chenfu/ROS2/wiki/Tipos-de-Mensaje#311-Twist), pero se puede utilizar [todo tipo de mensajes](https://github.com/IvanCS-Chenfu/ROS2/wiki/Tipos-de-Mensaje). No olvides añadir las dependencias.
