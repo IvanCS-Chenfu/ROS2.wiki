@@ -28,20 +28,20 @@ En [este ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/sr
 
 Una vez creado el nodo y añadida la librería, creamos el objeto del publicador en la parte ```private:``` de la clase.
 
-```cpp
+```c
 rclcpp::Publisher<geometry_msgs::msg::Twist>::SharedPtr objeto_publisher;   // Creamos el objeto del publicador.
 ```
 
 Añadiremos al objeto el tipo de mensaje (```<geometry_msgs::msg::Twist>```), el nombre del tópico (```/nombre_topico```) y el tamaño del buffer (```10```).
 
-```cpp
+```c
 // Le damos al objeto del publicador el tipo de mensaje, el tópico en el que se publicará y el tamaño del buffer.
 objeto_publisher = this->create_publisher<geometry_msgs::msg::Twist>("/nombre_topico",10);
 ```
 
 Crearemos el mensaje y le asignamos valores.
 
-```cpp
+```c
 geometry_msgs::msg::Twist msg;      // Creamos el mensaje tipo Twist.
 
 // Damos valores
