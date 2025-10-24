@@ -56,7 +56,7 @@ En Python y en C++ se añaden la librería de esta manera:
 ```python
 from geometry_msgs.msg import Twist
 ```
-```cpp
+```c
 #include <geometry_msgs/msg/twist.hpp>
 ```
 
@@ -72,6 +72,6 @@ En Python y en C++ se añaden la librería de esta manera:
 ```python
 from geometry_msgs.msg import Vector3
 ```
-```cpp
+```c
 #include <geometry_msgs/msg/vector3.hpp>
 ```
