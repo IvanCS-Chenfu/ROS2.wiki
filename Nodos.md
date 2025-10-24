@@ -140,7 +140,7 @@ Si utilizamos el comando ```chmod +x <NOMBRE_SCRIPT>.py``` (siendo en el ejemplo
 </p>
 
 ## 3.2. Paquete C++
-El script que observaremos es el de [nodo.py](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/src/nodo.py). Para instalar dicho nodo en el paquete (con el fin de poder utilizar los comandos de ROS2), editaremos los scripts [package.xml](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/package.xml) y [CMakeLists.txt](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/CMakeLists.txt).
+El script que observaremos es el de [nodo.py](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/paquete_cpp/nodo.py). Para instalar dicho nodo en el paquete (con el fin de poder utilizar los comandos de ROS2), editaremos los scripts [package.xml](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/package.xml) y [CMakeLists.txt](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/CMakeLists.txt).
 
 Esto se puede realizar de dos formas:
 
