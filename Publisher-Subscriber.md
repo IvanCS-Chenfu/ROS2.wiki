@@ -22,8 +22,46 @@ El topico puede ser absoluto o relativo blablabla
 
 # 2. Publisher
 ## 2.1. C++
+Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos#2-Nodo-C++) de la misma forma que vimos en la página aterior. 
+
+En [este ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/src/publisher.cpp), nuestro nodo publicará mensajes tipo [```Twist```](https://github.com/IvanCS-Chenfu/ROS2/wiki/Tipos-de-Mensaje#311-Twist), pero se puede utilizar [todo tipo de mensajes](https://github.com/IvanCS-Chenfu/ROS2/wiki/Tipos-de-Mensaje). No olvides añadir las dependencias.
+
+Una vez creado el nodo y añadida la librería, creamos el objeto del publicador en la parte ```private:``` de la clase.
+
+```cpp
+rclcpp::Publisher<geometry_msgs::msg::Twist>::SharedPtr objeto_publisher;   // Creamos el objeto del publicador.
+```
+
+Añadiremos al objeto el tipo de mensaje (```<geometry_msgs::msg::Twist>```), el nombre del tópico (```/nombre_topico```) y el tamaño del buffer (```10```).
+
+```cpp
+// Le damos al objeto del publicador el tipo de mensaje, el tópico en el que se publicará y el tamaño del buffer.
+objeto_publisher = this->create_publisher<geometry_msgs::msg::Twist>("/nombre_topico",10);
+```
+
+Crearemos el mensaje y le asignamos valores.
+
+```cpp
+geometry_msgs::msg::Twist msg;      // Creamos el mensaje tipo Twist.
+
+// Damos valores
+msg.linear.x = -1;
+msg.linear.y = -2;
+msg.linear.z = -3;
+msg.angular.x = -4;
+msg.angular.y = -5;
+msg.angular.z = -6;
+```
+
+Finalmente publico el mensaje.
+```cpp
+objeto_publisher->publish(msg);     // Publicamos el mensaje tipo Twist en el tópico dicho anteriormente.
+```
+
+Para terminar, deberemos instalar en el script ```CMakeList.txt``` el nodo creado.
 
 ## 2.2. Python
+
 Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos#3-Nodo-Python) de la misma forma que vimos en la página aterior. 
 
 En [este ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/paquete_python/publisher.py), nuestro nodo publicará mensajes tipo [```Twist```](https://github.com/IvanCS-Chenfu/ROS2/wiki/Tipos-de-Mensaje#311-Twist), pero se puede utilizar [todo tipo de mensajes](https://github.com/IvanCS-Chenfu/ROS2/wiki/Tipos-de-Mensaje). No olvides añadir las dependencias.
