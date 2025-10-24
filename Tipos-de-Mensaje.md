@@ -57,7 +57,7 @@ En Python y en C++ se añaden la librería de esta manera:
 from geometry_msgs.msg import Twist
 ```
 ```cpp
-#include <geometry_msgs/msg/twist.h>
+#include <geometry_msgs/msg/twist.hpp>
 ```
 
 ### [3.1.2. Vector3](https://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/Vector3.html)
