@@ -41,7 +41,7 @@ objeto_publisher = this->create_publisher<geometry_msgs::msg::Twist>("/nombre_to
 
 Crearemos el mensaje y le asignamos valores.
 
-```cpp
+```c
 geometry_msgs::msg::Twist msg;      // Creamos el mensaje tipo Twist.
 
 // Damos valores
