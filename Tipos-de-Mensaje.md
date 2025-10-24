@@ -38,7 +38,7 @@ Para ver todos los tipos de mensaje utiliza el comando siguiente.
 ros2 interface list --only-msgs | grep geometry_msgs
 ```
 
-Para utilizar cualquier mensaje de tipo ```geometry_msgs```, hay que añadir la siguiente linea en el archivo [package.xml](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/package.xml) como dependencia.
+Para utilizar cualquier mensaje de tipo ```geometry_msgs```, hay que añadir la siguiente linea en el archivo package.xml como dependencia (y dentro del CMakeLists.txt si estamos en un paquete C++).
 
 ```xml
 <depend>geometry_msgs</depend>
