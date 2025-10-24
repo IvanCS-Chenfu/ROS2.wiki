@@ -54,7 +54,7 @@ msg.angular.z = -6;
 ```
 
 Finalmente publico el mensaje.
-```cpp
+```c
 objeto_publisher->publish(msg);     // Publicamos el mensaje tipo Twist en el tópico dicho anteriormente.
 ```
 
