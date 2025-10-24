@@ -211,6 +211,8 @@ Para llamar a un ejecutable de ROS2, escribiremos el siguiente comando en la ter
 ros2 run <NOMBRE_PAQUETE> <NOMBRE_EJECUTABLE_ROS2>
 ```
 
+Una vez ejecutado el nodo, si cerramos la terminal (o pulsamos ctr+c) cerraremos el nodo. Para ejecutar varios nodos a la vez es necesario abrir varias terminales. Es recomendado instalar ["Terminator"](https://atareao.es/software/utilidades/terminator-un-meta-terminal-ubuntu/)
+
 Una vez instalados los nodos podemos utilizar en la terminal los comandos empezados por ```ros2 node```.
 - ```ros2 node info <NOMBRE_NODO>```: Muestra información del nodo (publishers, subscribers, sevicios, acciones...).
 - ```ros2 node list```: muestra el nombre de todos los nodos activos.
