@@ -163,7 +163,7 @@ ros2 run rqt_graph rqt_graph
    <img width="996" height="280" alt="image" src="https://github.com/user-attachments/assets/c2f139df-55ad-4eb0-a505-39e850723642" />
 </p>
 
-En la imagen anterior vemos como los 6 nodos creados en la página [Nodos](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos) utilizan el mismo tópico para comunicarse todos con todos. Vemos como los nodos azules publican en el tópico y los verdes se suscriben al tópico.
+En la imagen anterior vemos como los 6 nodos creados en la página ["Nodos"](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos) utilizan el mismo tópico para comunicarse todos con todos. Vemos como los nodos azules publican en el tópico y los verdes se suscriben al tópico.
 
 # 5. Comandos
 - ```ros2 topic bw <NOMBRE_TÓPICO>```:
