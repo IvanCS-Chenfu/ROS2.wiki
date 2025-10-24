@@ -150,7 +150,20 @@ def subscriber_callback(self, msg: Twist):
 Para terminar, deberemos instalar en el script ```CMakeList.txt``` o ```setup.py``` (dependiendo del tipo de paquete) el nodo creado.
 
 # 4. RQT Graph
-Mostrar los 4 (u 8 si se puede entre paquetes) en rqt_graph.
+Escribiendo el siguiente comando en la terminal, podemos ver como se comunican los nodos en una imágen.
+```bash
+rqt_graph
+```
+o
+```bash
+ros2 run rqt_graph rqt_graph 
+```
+
+<p align="center">
+   <img width="996" height="280" alt="image" src="https://github.com/user-attachments/assets/c2f139df-55ad-4eb0-a505-39e850723642" />
+</p>
+
+En la imagen anterior vemos como los 6 nodos creados en la página [Nodos](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos) utilizan el mismo tópico para comunicarse todos con todos. Vemos como los nodos azules publican en el tópico y los verdes se suscriben al tópico.
 
 # 5. Comandos
 - ```ros2 topic bw <NOMBRE_TÓPICO>```:
