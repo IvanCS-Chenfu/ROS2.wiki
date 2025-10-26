@@ -23,5 +23,7 @@
 ## 4.2. Python
 # 5. Instalación
 ## 5.1. Paquete C++
+### 5.1.1. Nodo C++
+### 5.1.2. Nodo Python
 ## 5.2. Paquete Python
 # 6. Comandos
