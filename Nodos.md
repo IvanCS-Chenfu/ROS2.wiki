@@ -177,6 +177,11 @@ find_package(rclpy REQUIRED)
 find_package(ament_cmake_python REQUIRED)
 ```
 
+Antes de instalar los ejecutables escribimos la siguiente linea:
+```CMake
+ament_python_install_package(${PROJECT_NAME})
+```
+
 Al igual que en el otro método, instalaremos los scripts de Python.
 ```CMake
 install(PROGRAMS
