@@ -14,6 +14,7 @@
 
 # 1. Qué Es
 # 2. Instalación
+
 ## 2.1. Paquete C++
 Se crea la interfaz en el mismo paquete o en otro (explicar ambas formas)
 ### 2.1.1. Nodo C++
