@@ -2,7 +2,7 @@
 
 - [1. Qué Es](#1-Qué-Es)
 
-- [2. Crear Mensajes](#2-Crear-Mensajes)
+- [2. Interfaces](#2-Interfaces)
 
 - [3. Servidor](#3-Servidor)
    - [3.1. C++](#31-C)
@@ -19,7 +19,7 @@
 - [6. Comandos](#6-Comandos)
 
 # 1. Qué Es
-# 2. Crear Mensajes
+# 2. Interfaces
 # 3. Servidor
 ## 3.1. C++
 ## 3.2. Python
