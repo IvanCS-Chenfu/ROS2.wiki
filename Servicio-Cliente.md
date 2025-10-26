@@ -15,7 +15,7 @@
 
 # 1. Qué Es
 # 2. Interfaces
-Las interfaces son [archivos ```.src```](https://github.com/IvanCS-Chenfu/ROS2/blob/main/interfaces_paquete_python/srv/VarServicio.srv) los cuales dicen qué mensajes se transmiten de cliente a servidor y viceversa.
+Las interfaces son archivos [```.src```](https://github.com/IvanCS-Chenfu/ROS2/blob/main/interfaces_paquete_python/srv/VarServicio.srv) los cuales dicen qué mensajes se transmiten de cliente a servidor y viceversa.
 
 Estos archivos tienen el siguiente formato:
 ```
