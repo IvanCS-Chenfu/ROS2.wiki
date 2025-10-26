@@ -38,10 +38,258 @@ Los paquetes de tipo C++ pueden tener el directorio ```/srv``` tanto dentro de s
 
 # 3. Servidor
 ## 3.1. C++
+Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos#2-Nodo-C) de la misma forma que vimos en la página aterior. 
+
+En [este ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/src/servicio.cpp) nuestro nodo recibirá mensajes de un cliente siguiendo [esta interfaz](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/srv/VarServicio.srv).
+
+Como hemos mencionado antes, el directorio ```/srv``` se puede encontrar tanto dentro del mismo paquete como en otro. 
+
+Si es el mismo introduciremos estas librerías:
+```cpp
+#include "paquete_cpp/srv/var_servicio.hpp"         // Añadir interfaz usada en el servicio.
+#include <geometry_msgs/msg/twist.hpp>              // Añadir dependencia de la interfaz.
+```
+
+Si no es el mismo, estas (a demás de cambiar cada ```<paquete_cpp::srv::VarServicio>``` por ```<interfaces_paquete_python::srv::VarServicio>```):
+```cpp
+#include "interfaces_paquete_python/srv/var_servicio.hpp"         // Añadir interfaz usada en el servicio.
+#include <geometry_msgs/msg/twist.hpp>                            // Añadir dependencia de la interfaz.
+```
+
+A continuación, crearemos el objeto del servicio
+```c
+rclcpp::Service<paquete_cpp::srv::VarServicio>::SharedPtr objeto_servicio;
+```
+y le añadiremos la interfaz (```<paquete_cpp::srv::VarServicio>```), el nombre del servicio (```Nombre_Servicio```) y la función callback (```servicio_callback```) la cual se llamará siempre que el cliente active el servicio.
+```cpp
+// Le damos al objeto del servidor el tipo de interfaz a utilizar, el nombre del servicio el cual
+            // el cliente debe llamar para acceder a él, y el nombre de la función callback.
+            // Esta función se llamará siempre que alguien llame al servicio
+           objeto_servicio = this->create_service<paquete_cpp::srv::VarServicio>
+           ("Nombre_Servicio", std::bind(&Clase_Servicio::servicio_callback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3));
+```
+
+Después crearemos la función callback. En este ejemplo la función obtiene datos twist y hace la media y lo multiplica por una variable.
+```cpp
+void servicio_callback(
+        const std::shared_ptr<rmw_request_id_t>,
+        const std::shared_ptr<paquete_cpp::srv::VarServicio::Request> request,
+        std::shared_ptr<paquete_cpp::srv::VarServicio::Response> response)
+    {   
+        // Recibe los datos "twist" dados por el cliente y hace la media).
+        response->media_twist = (request->twist.linear.x + request->twist.linear.y + request->twist.linear.z 
+                                 + request->twist.angular.x + request->twist.angular.y + request->twist.angular.z) / 6.0;
+
+        RCLCPP_INFO(this->get_logger(), "Se ha recibido: (l_x = %f, l_y = %f, l_z = %f, a_x = %f, a_y = %f, a_z = %f)\nLa media: (media = %f)",
+                                        request->twist.linear.x, request->twist.linear.y, request->twist.linear.z,
+                                        request->twist.angular.x, request->twist.angular.y, request->twist.angular.z,
+                                        response->media_twist);
+        
+        // Recibe los datos dados por el cliente y multiplica a * twist).
+        response->new_twist.linear.x  = request->a * request->twist.linear.x;
+        response->new_twist.linear.y  = request->a * request->twist.linear.y;
+        response->new_twist.linear.z  = request->a * request->twist.linear.z;
+        response->new_twist.angular.x = request->a * request->twist.angular.x;
+        response->new_twist.angular.y = request->a * request->twist.angular.y;
+        response->new_twist.angular.z = request->a * request->twist.angular.z;
+        
+        RCLCPP_INFO(this->get_logger(), "Se ha recibido: (a = %ld)", request->a);   // Devuelve al cliente la respuesta.
+    }
+```
+
+Los datos que empiezan por ```request->``` son aquellos recibidos por el cliente. Los que empiezan por ```reponse->``` son los que al terminar la función callback se devolverán al cliente.
+
 ## 3.2. Python
+
+Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos#3-Nodo-Python) de la misma forma que vimos en la página aterior. 
+
+En [este ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/paquete_python/servicio.py) nuestro nodo recibirá mensajes de un cliente siguiendo [esta interfaz](https://github.com/IvanCS-Chenfu/ROS2/blob/main/interfaces_paquete_python/srv/VarServicio.srv).
+
+Como hemos mencionado antes, el directorio ```/srv``` se puede encontrar tanto dentro del mismo paquete como en otro. 
+
+Si es el mismo introduciremos estas librerías:
+```python
+from paquete_cpp.srv import VarServicio       # Añadir interfaz usada en el servicio.
+from geometry_msgs.msg import Twist           # Añadir dependencia de la interfaz
+```
+
+Si no es el mismo, estas:
+```python
+from interfaces_paquete_python.srv import VarServicio       # Añadir interfaz usada en el servicio.
+from geometry_msgs.msg import Twist                         # Añadir dependencia de la interfaz
+```
+
+A continuación, crearemos el objeto del servicio y le añadiremos la interfaz ```VarServicio```, el nombre del servicio ```Nombre_Servicio``` y la función callback ```servicio_callback``` la cual se llamará siempre que el cliente active el servicio.
+```python
+# Creamos el objeto del servidor añadiendo el tipo de interfaz a utilizar, el nombre del servicio el cual
+# el cliente debe llamar para acceder a él, y el nombre de la función callback.
+# Esta función se llamará siempre que alguien llame al servicio
+self.objeto_servicio = self.create_service(VarServicio, 'Nombre_Servicio', self.servicio_callback)
+```
+
+Después crearemos la función callback. En este ejemplo la función obtiene datos twist y hace la media y lo multiplica por una variable.
+```python
+def servicio_callback(self, request, response):
+        
+    # Recibe los datos "twist" dados por el cliente y hace la media).
+    response.media_twist = (request.twist.linear.x + request.twist.linear.y + request.twist.linear.z 
+                            + request.twist.angular.x + request.twist.angular.y + request.twist.angular.z)/6.0
+   
+    self.get_logger().info("Se ha recibido: (l_x = %f, l_y = %f, l_z = %f, a_x = %f, a_y = %f, a_z = %f)\nLa media: (media = %f)" %
+                           (request.twist.linear.x, request.twist.linear.y, request.twist.linear.z,
+                            request.twist.angular.x, request.twist.angular.y, request.twist.angular.z,
+                            response.media_twist))
+        
+    # Recibe los datos dados por el cliente y multiplica a * twist).
+    response.new_twist = Twist()
+    response.new_twist.linear.x = request.a * request.twist.linear.x
+    response.new_twist.linear.y = request.a * request.twist.linear.y
+    response.new_twist.linear.z = request.a * request.twist.linear.z
+    
+    response.new_twist.angular.x = request.a * request.twist.angular.x
+    response.new_twist.angular.y = request.a * request.twist.angular.y
+    response.new_twist.angular.z = request.a * request.twist.angular.z
+    
+    self.get_logger().info("Se ha recibido: (a = %d)" % (request.a))
+        
+    return response     # Devuelve al cliente la respuesta.
+```
+
+Los datos que empiezan por ```request.``` son aquellos recibidos por el cliente. Los que empiezan por ```reponse.``` son los que al terminar la función callback se devolverán al cliente.
+
 # 4. Cliente
 ## 4.1. C++
+Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos#2-Nodo-C) de la misma forma que vimos en la página aterior. 
+
+En [este ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/src/cliente.cpp) nuestro nodo enviará mensajes a un servidor siguiendo [esta interfaz](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/srv/VarServicio.srv).
+
+Como hemos mencionado antes, el directorio ```/srv``` se puede encontrar tanto dentro del mismo paquete como en otro. 
+
+Si es el mismo introduciremos estas librerías:
+```cpp
+#include "paquete_cpp/srv/var_servicio.hpp"         // Añadir interfaz usada en el servicio.
+#include <geometry_msgs/msg/twist.hpp>              // Añadir dependencia de la interfaz.
+```
+
+Si no es el mismo, estas (a demás de cambiar cada ```<paquete_cpp::srv::VarServicio>``` por ```<interfaces_paquete_python::srv::VarServicio>```):
+```cpp
+#include "interfaces_paquete_python/srv/var_servicio.hpp"         // Añadir interfaz usada en el servicio.
+#include <geometry_msgs/msg/twist.hpp>                            // Añadir dependencia de la interfaz.
+```
+
+A continuación, crearemos el objeto del cliente la variable a enviar
+```c
+rclcpp::Client<paquete_cpp::srv::VarServicio>::SharedPtr objeto_cliente;
+std::shared_ptr<paquete_cpp::srv::VarServicio::Request> request;
+```
+Al objeto del cliente le añadimos el nombre del servicio (```Nombre_Servicio```) y a ambos le añadimos la interfaz (```<paquete_cpp::srv::VarServicio>```).
+```cpp
+// Creamos el objeto del cliente añadiendo el tipo de interfaz a utilizar, el nombre del servicio al que llamar.
+objeto_cliente = this->create_client<paquete_cpp::srv::VarServicio>("Nombre_Servicio");
+
+// Bucle del que no sale hasta que el cliente encuentre al servidor querido. Se repite cada 1 segundo.
+while (!objeto_cliente->wait_for_service(1s)) 
+{
+    RCLCPP_INFO(this->get_logger(), "Servicio no disponible");
+}
+
+request = std::make_shared<paquete_cpp::srv::VarServicio::Request>();   // Creamos el objeto de la datos a enviar.
+```
+
+Le damos valores a las variables que queremos enviar
+```cpp
+// Declaramos los valores a enviar al servicio
+request->a = a;
+request->twist.linear.x = twist_1;
+request->twist.linear.y = twist_1;
+request->twist.linear.z = twist_1;
+
+request->twist.angular.x = twist_2;
+request->twist.angular.y = twist_2;
+request->twist.angular.z = twist_2;
+```
+
+Finalmente enviamos los valores y nos quedamos esperando al servidor a que nos devuelva los nuevos datos.
+```cpp
+auto future_result = objeto_cliente->async_send_request(request);   // Enviamos los valores al servicio y obtenemos una respuesta.
+
+rclcpp::spin_until_future_complete(this->get_node_base_interface(), future_result);     // Nos quedamos en bucle esperando hasta recibir la respuesta.
+```
+
+Finalmente si realizamos la siguiente igualación ```auto response = future_result.get();```, el cliente podrá obtener los datos del servidor de la siguiente manera:
+```cpp
+RCLCPP_INFO(objeto_nodo->get_logger(), "Resultado del Servicio: (Media = %f) y (Nuevo Twist = [%f, %f, %f], [%f, %f, %f])",
+      response->media_twist,
+      response->new_twist.linear.x, response->new_twist.linear.y, response->new_twist.linear.z,
+      response->new_twist.angular.x, response->new_twist.angular.y, response->new_twist.angular.z);
+```
 ## 4.2. Python
+
+Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos#2-Nodo-Python) de la misma forma que vimos en la página aterior. 
+
+En [este ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/paquete_python/cliente.py) nuestro nodo enviará mensajes a un servidor siguiendo [esta interfaz](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/srv/VarServicio.srv).
+
+Como hemos mencionado antes, el directorio ```/srv``` se puede encontrar tanto dentro del mismo paquete como en otro. 
+
+Si es el mismo introduciremos estas librerías:
+```cpp
+#include "paquete_cpp/srv/var_servicio.hpp"         // Añadir interfaz usada en el servicio.
+#include <geometry_msgs/msg/twist.hpp>              // Añadir dependencia de la interfaz.
+```
+
+Si no es el mismo, estas (a demás de cambiar cada ```<paquete_cpp::srv::VarServicio>``` por ```<interfaces_paquete_python::srv::VarServicio>```):
+```cpp
+#include "interfaces_paquete_python/srv/var_servicio.hpp"         // Añadir interfaz usada en el servicio.
+#include <geometry_msgs/msg/twist.hpp>                            // Añadir dependencia de la interfaz.
+```
+
+A continuación, crearemos el objeto del cliente la variable a enviar
+```c
+rclcpp::Client<paquete_cpp::srv::VarServicio>::SharedPtr objeto_cliente;
+std::shared_ptr<paquete_cpp::srv::VarServicio::Request> request;
+```
+Al objeto del cliente le añadimos el nombre del servicio (```Nombre_Servicio```) y a ambos le añadimos la interfaz (```<paquete_cpp::srv::VarServicio>```).
+```cpp
+// Creamos el objeto del cliente añadiendo el tipo de interfaz a utilizar, el nombre del servicio al que llamar.
+objeto_cliente = this->create_client<paquete_cpp::srv::VarServicio>("Nombre_Servicio");
+
+// Bucle del que no sale hasta que el cliente encuentre al servidor querido. Se repite cada 1 segundo.
+while (!objeto_cliente->wait_for_service(1s)) 
+{
+    RCLCPP_INFO(this->get_logger(), "Servicio no disponible");
+}
+
+request = std::make_shared<paquete_cpp::srv::VarServicio::Request>();   // Creamos el objeto de la datos a enviar.
+```
+
+Le damos valores a las variables que queremos enviar
+```cpp
+// Declaramos los valores a enviar al servicio
+request->a = a;
+request->twist.linear.x = twist_1;
+request->twist.linear.y = twist_1;
+request->twist.linear.z = twist_1;
+
+request->twist.angular.x = twist_2;
+request->twist.angular.y = twist_2;
+request->twist.angular.z = twist_2;
+```
+
+Finalmente enviamos los valores y nos quedamos esperando al servidor a que nos devuelva los nuevos datos.
+```cpp
+auto future_result = objeto_cliente->async_send_request(request);   // Enviamos los valores al servicio y obtenemos una respuesta.
+
+rclcpp::spin_until_future_complete(this->get_node_base_interface(), future_result);     // Nos quedamos en bucle esperando hasta recibir la respuesta.
+```
+
+Finalmente si realizamos la siguiente igualación ```auto response = future_result.get();```, el cliente podrá obtener los datos del servidor de la siguiente manera:
+```cpp
+RCLCPP_INFO(objeto_nodo->get_logger(), "Resultado del Servicio: (Media = %f) y (Nuevo Twist = [%f, %f, %f], [%f, %f, %f])",
+      response->media_twist,
+      response->new_twist.linear.x, response->new_twist.linear.y, response->new_twist.linear.z,
+      response->new_twist.angular.x, response->new_twist.angular.y, response->new_twist.angular.z);
+```
+
 # 5. Instalación
 ## 5.1. Paquete C++
 Como se comentó al principio de la página, el directorio ```/srv``` se puede econtrar tanto en el mismo paquete como en otro paquete diferente.
