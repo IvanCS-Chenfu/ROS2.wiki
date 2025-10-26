@@ -79,7 +79,7 @@ La única diferencia con un Nodo C++ es la incompatibilidad entre ```rosidl_gene
 Como se comentó al principio de la página, el directorio ```/srv``` se encontrará obligatoriamente en otro [paquete diferente (paquete C++)](https://github.com/IvanCS-Chenfu/ROS2/tree/main/interfaces_paquete_python).
 
 En este nuevo paquete añadiremos lo siguiente:
-En el archivo [package.xml](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/package.xml) añadiremos estas 3 lineas:
+En el archivo [package.xml](https://github.com/IvanCS-Chenfu/ROS2/blob/main/interfaces_paquete_python/package.xml) añadiremos estas 3 lineas:
 
 ```xml
 <build_depend>rosidl_default_generators</build_depend>
@@ -87,7 +87,7 @@ En el archivo [package.xml](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paqu
 <member_of_group>rosidl_interface_packages</member_of_group>
 ```
 
-En el archivo [CMakeLists.txt](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/CMakeLists.txt) añadiremos tanto la dependencia ```find_package(rosidl_default_generators REQUIRED)``` como la interfaz (con sus dependencias si en el archivo ```.srv``` hay).
+En el archivo [CMakeLists.txt](http://github.com/IvanCS-Chenfu/ROS2/blob/main/interfaces_paquete_python/CMakeLists.txt) añadiremos tanto la dependencia ```find_package(rosidl_default_generators REQUIRED)``` como la interfaz (con sus dependencias si en el archivo ```.srv``` hay).
 ```txt
 rosidl_generate_interfaces(${PROJECT_NAME}
   "srv/<NOMBRE_INTERFAZ>.srv"
