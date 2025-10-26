@@ -70,7 +70,7 @@ rosidl_get_typesupport_target(cpp_typesupport_target ${PROJECT_NAME} "rosidl_typ
 target_link_libraries(<NOMBRE_EJECUTABLE_ROS2> "${cpp_typesupport_target}")
 ```
 
-Si el directorio ```/srv``` se encuentra en otro paquete, en dicho paquete habrá que realizar lo que acabamos de nombrar (excepto añadir las lineas de instalación de los nodos). Una vez realizado se añadirá en nuestro paquete (el paquete con los nodos servicio y cliente), habrá que añadir el paquete con el directorio ```/srv``` como dependencia. Esta dependencia se añadirá tanto en el archivo package.xml como en el CMakeLists.txt.
+Si el directorio ```/srv``` se encuentra en otro paquete, en dicho paquete habrá que realizar lo que acabamos de nombrar (excepto añadir las lineas de instalación de los nodos). Una vez realizado, en nuestro paquete (el paquete con los nodos servicio y cliente) habrá que añadir el paquete con el directorio ```/srv``` como dependencia. Esta dependencia se añadirá tanto en el archivo [package.xml](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/package.xml) (```  <depend><NOMBRE_PAQUETE_CON_SRV></depend>```) como en el [CMakeLists.txt](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/CMakeLists.txt) (```find_package(<NOMBRE_PAQUETE_CON_SRV> REQUIRED)``` y en ```ament_target_dependencies```).
 
 ### 5.1.2. Nodo Python
 La única diferencia con un Nodo C++ es la incompatibilidad entre ```rosidl_generate_interfaces``` y ```ament_python_install_package```. Por ello, en vez de escribir ```ament_python_install_package(${PROJECT_NAME})``` utilizaremos ```ament_python_install_package(${PROJECT_NAME}_py PACKAGE_DIR ${PROJECT_NAME})```.
