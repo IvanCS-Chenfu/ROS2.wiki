@@ -10,7 +10,7 @@
 - [4. Cliente](#4-Cliente)
    - [4.1. C++](#41-C)
    - [4.2. Python](#42-Python)
-- [5. Comandos](#6-Comandos)
+- [5. Comandos](#5-Comandos)
 
 # 1. Qué Es
 # 2. Instalación
@@ -27,4 +27,4 @@ Se crea la interfaz en otro paquete
 # 4. Cliente
 ## 4.1. C++
 ## 4.2. Python
-# 6. Comandos
+# 5. Comandos
