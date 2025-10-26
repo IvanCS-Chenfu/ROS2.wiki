@@ -347,3 +347,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
 Una vez creado el nuevo paquete, podemos incluir dicho paquete en los scripts de Python como se ve en los códigos de esta página.
 
 # 6. Comandos
+- ```ros2 service call <NOMBRE_SERVICIO> <DATOS>```: Llamar a un servicio proporcionandole unos datos para que te devuelva la respuesta.
+- ```ros2 service type <NOMBRE_SERVICIO>```: Te dice el tipo de interfaz que utiliza el servicio.
+- ```ros2 service find <INTERFAZ>```: Te dice los nombres de los servicios activos que utilizan dicha interfaz.
+- ```ros2 service list <NOMBRE_SERVICIO>```: Te hace una lista con todos los nombres de los servicios activos.
