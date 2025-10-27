@@ -37,7 +37,7 @@ Los datos que se encuentran en la parte superior (encima de ```---```) son aquel
 
 Los datos que se encuentran en el centro (entre ambos ```---```) son aquellos que el servidor devuelve al cliente.
 
-Los datos que se encuentran en la parte inferior (debajo de ```---```)
+Los datos que se encuentran en la parte inferior (debajo de ```---```) son aquellos que el servidor devuelve mientras está publicando (en el tópico ```/feedback```.
 
 # 3. Servidor
 ## 3.1. C++
@@ -46,5 +46,18 @@ Los datos que se encuentran en la parte inferior (debajo de ```---```)
 ## 4.1. C++
 ## 4.2. Python
 # 5. Instalación
-Es exactamente igual que para [servicios](https://github.com/IvanCS-Chenfu/ROS2/wiki/Servicio-Cliente#5-Instalación)
+Es exactamente igual que para [servicios](https://github.com/IvanCS-Chenfu/ROS2/wiki/Servicio-Cliente#5-Instalación).
+
+```CMake
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "action/VarAction.action"
+
+  DEPENDENCIES geometry_msgs
+)
+```
+
+```CMake
+rosidl_get_typesupport_target(cpp_typesupport_target ${PROJECT_NAME} "rosidl_typesupport_cpp")
+target_link_libraries(cpp_cli_accion "${cpp_typesupport_target}")
+```
 # 6. Comandos
