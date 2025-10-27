@@ -31,8 +31,14 @@ int32 b
 float64[] valores
 ---
 geometry_msgs/Vector3 entre
-
 ```
+
+Los datos que se encuentran en la parte superior (encima de ```---```) son aquellos que el cliente envía al servidor para que el servidor los utilice.
+
+Los datos que se encuentran en el centro (entre ambos ```---```) son aquellos que el servidor devuelve al cliente.
+
+Los datos que se encuentran en la parte inferior (debajo de ```---```)
+
 # 3. Servidor
 ## 3.1. C++
 ## 3.2. Python
