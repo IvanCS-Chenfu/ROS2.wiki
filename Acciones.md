@@ -271,7 +271,189 @@ return result       # Devuelve result al cliente de la acción
 
 # 4. Cliente
 ## 4.1. C++
+
+Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos#2-Nodo-C) de la misma forma que vimos en la página aterior. 
+
+En [este ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/src/cli_accion.cpp) nuestro nodo enviará mensajes a un servidor siguiendo [esta interfaz](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/action/VarAction.action).
+
+Añadimos estaS libreríaS para crear el servidor de la acción.
+```cpp
+#include <rclcpp_action/rclcpp_action.hpp>          // Librería necesaria para crear la acción.
+#include <chrono>                       // Necesario para poner 1s
+using namespace std::chrono_literals;   // <-- habilita 500ms, 1s, etc.
+```
+
+Añadiremos también la interfaz y sus dependencias.
+```cpp
+#include "paquete_cpp/action/var_action.hpp"        // Añadir interfaz usada en el servicio.
+#include <geometry_msgs/msg/vector3.hpp>            // Añadir dependencia de la interfaz
+```
+
+Para abreviar, en este ejemplo utilizamos estos dos alias:
+```cpp
+using VarAction = paquete_cpp::action::VarAction;
+using GoalHandleVarAction = rclcpp_action::ServerGoalHandle<VarAction>;
+```
+
+Crearemos en objeto del cliente de la acción.
+```c
+rclcpp_action::Client<VarAction>::SharedPtr objeto_cliente_accion;  // Creamos el objeto del cliente de la acción 
+```
+
+Le asignaremos al objeto el tipo de interfaz (```rclcpp_action::create_server<VarAction>```) y el nombre de la acción (```Nombre_Accion```)
+```c
+// Añadimos al objeto del cliente de la acción el tipo de interfaz a utilizar y el nombre de la acción al que llamar.
+objeto_cliente_accion = rclcpp_action::create_client<VarAction>(this, "Nombre_Accion");
+```
+
+Con lo siguiente asignamos los datos queridos al objeto que envía los datos del cliente de la acción al servidor de la acción:
+```cpp
+VarAction::Goal goal;   // Creamos el objeto de la datos a enviar.
+goal.a = a;
+goal.b = b;
+```
+
+Con lo siguiente creamos los tres callbacks necesarios en el cliente de la acción (los callbacks se explicarán a continuación):
+```cpp
+// Creamos los callbacks
+rclcpp_action::Client<VarAction>::SendGoalOptions opts;
+
+opts.goal_response_callback = std::bind(&Clase_Cliente_Accion::on_goal_response, this, std::placeholders::_1);
+
+opts.feedback_callback = std::bind(&Clase_Cliente_Accion::on_feedback, this, std::placeholders::_1, std::placeholders::_2);
+
+opts.result_callback = std::bind(&Clase_Cliente_Accion::on_result, this, std::placeholders::_1);
+```
+
+Con lo siguiente enviamos los datos del cliente al servidor.
+```cpp
+objeto_cliente_accion->async_send_goal(goal, opts);   // Se envía el goal al servidor de la acción
+```
+
+Función Callback ```on_goal_response```: Se llama cuando el servidor de la acción acepta o rechaza el mensaje del cliente de la acción.
+```cpp
+// Callback que se llama cuando el servidor acepta o rechaza el goal.
+void on_goal_response(std::shared_ptr<GoalHandleVarAction> goal_handle) 
+{
+     if (!goal_handle) 
+     {
+          RCLCPP_WARN(get_logger(), "Goal rechazado");
+          return;
+     }
+     RCLCPP_INFO(get_logger(), "Goal aceptado, esperando resultado…");
+}
+```
+
+Función Callback ```on_feedback```: Se llama cada vez que el servidor publica en su tópico feedback.
+```cpp
+// Callback que se llama cuando el servidor publica en el feedback
+void on_feedback(std::shared_ptr<GoalHandleVarAction>, const std::shared_ptr<const VarAction::Feedback> feedback) 
+{
+     const auto & e = feedback->entre;
+     RCLCPP_INFO(get_logger(), "Feedback: [%.3f, %.3f, %.3f]", e.x, e.y, e.z);
+}
+```
+
+Función Callback ```on_result```: Se llama cuando el servidor de la acción termina la acción devolviendo el resultado.
+```cpp
+// Callback que se llama al terminar el feedback (con exito, con cancelación o al abortar)
+void on_result(const GoalHandleVarAction::WrappedResult & future) 
+{
+     const auto & vals = future.result->valores;
+     std::string s = "[";
+
+     for (size_t i = 0; i < vals.size(); ++i) 
+     {
+         s += std::to_string(vals[i]);
+         if (i + 1 < vals.size()) s += ", ";
+      }
+
+      s += "]";
+
+      RCLCPP_INFO(get_logger(), "Resultado: %s", s.c_str());
+}
+```
+
 ## 4.2. Python
+
+Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos#2-Nodo-Python) de la misma forma que vimos en la página aterior. 
+
+En [este ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/paquete_python/cli_accion.py) nuestro nodo enviará mensajes a un servidor siguiendo [esta interfaz](https://github.com/IvanCS-Chenfu/ROS2/blob/main/interfaces_paquete_python/action/VarAction.action).
+
+Añadimos esta librería para crear el servidor de la acción.
+```python
+from rclpy.action import ActionClient       # Librería necesaria para crear la acción.
+```
+
+Añadiremos también la interfaz y sus dependencias.
+```python
+from interfaces_paquete_python.action import VarAction      # Añadir interfaz usada en el servicio.
+from geometry_msgs.msg import Vector3                       # Añadir dependencia de la interfaz
+```
+
+Creamos el objeto del cliente de la acción añadiendole el tipo de interfaz (```VarAction```) y el nombre de la acción (```Nombre_Accion```).
+
+```python
+# Creamos el objeto del cliente de la acción añadiendo el tipo de interfaz a utilizar y el nombre de la acción al que llamar.
+self.objeto_cliente_accion = ActionClient(self, VarAction, "Nombre_Accion")
+```
+
+Con lo siguiente asignamos los datos queridos al objeto que envía los datos del cliente de la acción al servidor de la acción:
+```python
+self.goal_msg = VarAction.Goal()    # Creamos el objeto de la datos a enviar.
+# Declaramos los valores a enviar al servicio
+self.goal_msg.a = goal_0
+self.goal_msg.b = goal_fin
+```
+
+Con lo siguiente creamos el callback que nos dirá si el servidor ha aceptado o no nuestra petición:
+```python
+# Este callback nos dice si el servidor de la acción ha aceptado nuestra petición o no.
+self.future.add_done_callback(self.goal_response_callback)
+```
+
+Con lo siguiente enviamos los datos del cliente al servidor y declaramos la función ```feedback_callback```.
+```python
+# Enviamos los valores al servicio de la acción y obtenemos el feedback en la función callback.
+self.future = self.objeto_cliente_accion.send_goal_async(self.goal_msg, feedback_callback=self.feedback_callback)  
+```
+
+Función Callback ```goal_response_callback```: Se llama cuando el servidor de la acción acepta o rechaza el mensaje del cliente de la acción.
+En esta función se comprueba si el servidor ha aceptado el mensaje del cliente y en ese caso crea el callback que devuelve el resultado
+```python
+# Callback que en la que el servidor dice si el "goal" es aceptado o no.
+def goal_response_callback(self, future):
+        
+    goal_handle = future.result()
+        
+    if not goal_handle.accepted:
+        self.get_logger().warn("Goal rechazado")
+        return
+        
+     # Si acepta la petición obtenemos el resultado en el siguiente feedback
+     self.get_logger().info("Goal aceptado, esperando resultado…")
+        
+     result_future = goal_handle.get_result_async()
+     result_future.add_done_callback(self.result_callback)
+```
+
+Función Callback ```on_feedback```: Se llama cada vez que el servidor publica en su tópico feedback.
+```python
+def feedback_callback(self, feedback_msg):
+   self.get_logger().info("Feedback: [%f,%f,%f]" % (feedback_msg.feedback.entre.x, feedback_msg.feedback.entre.y, feedback_msg.feedback.entre.z))
+```
+
+Función Callback ```result_callback```: Se llama cuando el servidor de la acción termina la acción devolviendo el resultado.
+```python
+# Callback que se llama cuando la acción del servidor se termina devolviendo el resultado
+def result_callback(self, future):
+    result = future.result().result
+        
+    self.get_logger().info("Resultado: [{0}]".format(result.valores))
+```
+
+
+
 # 5. Instalación
 Es exactamente igual que para [servicios](https://github.com/IvanCS-Chenfu/ROS2/wiki/Servicio-Cliente#5-Instalación).
 
