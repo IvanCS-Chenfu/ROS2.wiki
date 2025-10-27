@@ -23,7 +23,16 @@ Es recomendable ver la hoja de [servicios](https://github.com/IvanCS-Chenfu/ROS2
 Son prácticamente igual que en los servicios. Las diferencias son las siguientes:
 - Los archivos serán de extensión [```.action```](https://github.com/IvanCS-Chenfu/ROS2/blob/main/interfaces_paquete_python/action/VarAction.action) en vez de ```.srv``` y se encontrarán en un directorio llamado [```/action```](https://github.com/IvanCS-Chenfu/ROS2/tree/main/interfaces_paquete_python/action) en vez de ```/srv```.
 
--
+- Los archivos ```.action``` tendrán el siguiente formato:
+```txt
+int32 a
+int32 b
+---
+float64[] valores
+---
+geometry_msgs/Vector3 entre
+
+```
 # 3. Servidor
 ## 3.1. C++
 ## 3.2. Python
