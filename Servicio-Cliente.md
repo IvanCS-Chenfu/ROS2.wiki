@@ -68,10 +68,10 @@ rclcpp::Service<paquete_cpp::srv::VarServicio>::SharedPtr objeto_servicio;
 y le añadiremos la interfaz (```<paquete_cpp::srv::VarServicio>```), el nombre del servicio (```Nombre_Servicio```) y la función callback (```servicio_callback```) la cual se llamará siempre que el cliente active el servicio.
 ```cpp
 // Le damos al objeto del servidor el tipo de interfaz a utilizar, el nombre del servicio el cual
-            // el cliente debe llamar para acceder a él, y el nombre de la función callback.
-            // Esta función se llamará siempre que alguien llame al servicio
-           objeto_servicio = this->create_service<paquete_cpp::srv::VarServicio>
-           ("Nombre_Servicio", std::bind(&Clase_Servicio::servicio_callback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3));
+// el cliente debe llamar para acceder a él, y el nombre de la función callback.
+// Esta función se llamará siempre que alguien llame al servicio
+objeto_servicio = this->create_service<paquete_cpp::srv::VarServicio>
+("Nombre_Servicio", std::bind(&Clase_Servicio::servicio_callback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3));
 ```
 
 Después crearemos la función callback. En este ejemplo la función obtiene datos twist y hace la media y lo multiplica por una variable.
