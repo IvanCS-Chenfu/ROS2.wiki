@@ -41,6 +41,117 @@ Los datos que se encuentran en la parte inferior (debajo de ```---```) son aquel
 
 # 3. Servidor
 ## 3.1. C++
+Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos#2-Nodo-C) de la misma forma que vimos en la página aterior. 
+
+En [este ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/src/serv_accion.cpp) nuestro nodo recibirá mensajes de un cliente siguiendo [esta interfaz](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/action/VarAction.action).
+
+Añadimos estas librerías para crear el servidor de la acción.
+```cpp
+#include <rclcpp_action/rclcpp_action.hpp>                      // Librería necesaria para crear la acción.
+#include <memory>
+#include <thread>
+```
+
+Añadiremos también la interfaz y sus dependencias.
+```cpp
+#include "paquete_cpp/action/var_action.hpp"        // Añadir interfaz usada en el servicio.
+#include <geometry_msgs/msg/vector3.hpp>            // Añadir dependencia de la interfaz
+```
+
+Crearemos en objeto del servicio de la acción.
+```c
+rclcpp_action::Server<VarAction>::SharedPtr objeto_servicio_accion;     // Creamos el objeto del servicio de la acción
+```
+
+Para abreviar, en este ejemplo utilizamos estos dos alias:
+```cpp
+using VarAction = paquete_cpp::action::VarAction;
+using GoalHandleVarAction = rclcpp_action::ServerGoalHandle<VarAction>;
+```
+
+Le asignaremos al objeto el tipo de interfaz (```rclcpp_action::create_server<VarAction>```), el nombre de la acción (```Nombre_Accion```), y las tres funciones callback que comentaremos a continuación.
+```c
+// Añadimos al objeto del servidor de la acción el tipo de interfaz a utilizar, el nombre de la acción el cual
+// el cliente de la acción debe llamar para acceder a él, y el nombre de las función callback (explicadas después).
+objeto_servicio_accion = rclcpp_action::create_server<VarAction>(this, "Nombre_Accion",
+   std::bind(&Clase_Servicio_Accion::handle_goal, this, std::placeholders::_1, std::placeholders::_2),
+   std::bind(&Clase_Servicio_Accion::handle_cancel, this, std::placeholders::_1),
+   std::bind(&Clase_Servicio_Accion::handle_accepted, this, std::placeholders::_1));
+```
+
+Función Callback ```handle_goal```: Dice si acepta o no los datos enviados por el cliente de la acción.
+```cpp
+// Se llama cuando el cliente de la acción realiza la petición
+rclcpp_action::GoalResponse handle_goal(const rclcpp_action::GoalUUID &, std::shared_ptr<const VarAction::Goal> goal)
+    {
+        (void)goal;
+        RCLCPP_INFO(this->get_logger(), "Goal recibido: a=%d, b=%d", goal->a, goal->b);
+
+        // Si devolvemos (ACCEPT_AND_EXECUTE) se llama a la función "handle_accepted" (y se interrumpe la acción anterior)
+        // Si devolvemos (ACCEPT_AND_DEFER) se espera a que termine la acción anterior y se llama a "handle_accepted"
+        // Si devolvemos (REJECT) rechazamos el goal y no se llama a "handle_accepted"
+        return rclcpp_action::GoalResponse::ACCEPT_AND_EXECUTE;
+    }
+```
+
+Función Callback ```handle_cancel```: Se llama cuando el cliente cancela la acción desde su nodo.
+```cpp
+// Se llama cuando el cliente cancela la acción (por ejemplo: goal_handle.cancel_goal_async()).
+rclcpp_action::CancelResponse handle_cancel(const std::shared_ptr<GoalHandleVarAction> /*goal_handle*/)
+    {
+        RCLCPP_INFO(this->get_logger(), "Petición de cancelación recibida");
+
+        // Si devolvemos (ACCEPT), la acción se cancela.
+        // Si devolvemos (REJECT), la acción sigue.
+        return rclcpp_action::CancelResponse::ACCEPT;
+    }
+```
+
+Función Callback ```handle_accepted```: Cuando la función ```handle_goal``` acepta los datos del cliente de la acción, se llama a esta función. Esta función es bloqueante, se utiliza ```std::thread``` y ```.detach()``` con el fin de que la acción se ejecute en segundo plano para no bloquearla (por si el cliente cancela, se envían otras llamadas...).
+
+```cpp
+// Se llama cuando se acepta la petición en "handle_goal"
+void handle_accepted(const std::shared_ptr<GoalHandleVarAction> goal_handle)
+{
+    // Llama a la función "execute" como hilo (en segundo plano) con el fin de no bloquear la acción ante otras posibles llamadas
+    std::thread(&Clase_Servicio_Accion::execute, this, goal_handle).detach();
+}
+
+
+void execute(const std::shared_ptr<GoalHandleVarAction> goal_handle)
+{
+    auto feedback_msg = std::make_shared<VarAction::Feedback>();     // Creamos el objeto de nuestra interfaz que utilizaremos como feedback de la acción
+            
+    auto result = std::make_shared<VarAction::Result>();    // Creamos el objeto de nuestra interfaz que devolveremos al cliente al final del callback.
+    result->valores.clear();                                // Hacemos de tipo "array" la variable "valores" de nuestra interfaz
+
+    // Obtenemos los valores del cliente de la acción para utilizarlos en el bucle
+    auto goal = goal_handle->get_goal();
+
+    double x = static_cast<double>(goal->a);
+    const double b = static_cast<double>(goal->b);
+
+    rclcpp::Rate rate(2.0);     // Delay para verlo más claro en el tópico feedback (junto a rate.sleep())
+
+    while (rclcpp::ok() && x <= b) 
+    {
+         feedback_msg->entre.x = x - 0.2;
+         feedback_msg->entre.y = x - 0.1;
+         feedback_msg->entre.z = x;
+
+         goal_handle->publish_feedback(feedback_msg);    // Envía periódicamente los valores al tópico /feedback
+
+         result->valores.push_back(x);
+
+         x += 0.1;
+
+         rate.sleep();
+    }
+
+    goal_handle->succeed(result);   // "result" se devuelve al cliente cuando el callback finaliza
+}
+```
+
 ## 3.2. Python
 # 4. Cliente
 ## 4.1. C++
