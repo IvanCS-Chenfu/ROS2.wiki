@@ -58,15 +58,15 @@ Añadiremos también la interfaz y sus dependencias.
 #include <geometry_msgs/msg/vector3.hpp>            // Añadir dependencia de la interfaz
 ```
 
-Crearemos en objeto del servicio de la acción.
-```c
-rclcpp_action::Server<VarAction>::SharedPtr objeto_servicio_accion;     // Creamos el objeto del servicio de la acción
-```
-
 Para abreviar, en este ejemplo utilizamos estos dos alias:
 ```cpp
 using VarAction = paquete_cpp::action::VarAction;
 using GoalHandleVarAction = rclcpp_action::ServerGoalHandle<VarAction>;
+```
+
+Crearemos en objeto del servicio de la acción.
+```c
+rclcpp_action::Server<VarAction>::SharedPtr objeto_servicio_accion;     // Creamos el objeto del servicio de la acción
 ```
 
 Le asignaremos al objeto el tipo de interfaz (```rclcpp_action::create_server<VarAction>```), el nombre de la acción (```Nombre_Accion```), y las tres funciones callback que comentaremos a continuación.
@@ -152,7 +152,123 @@ void execute(const std::shared_ptr<GoalHandleVarAction> goal_handle)
 }
 ```
 
+Con lo siguiente obtenemos los datos dados por el cliente de la acción:
+```cpp
+// Obtenemos los valores del cliente de la acción para utilizarlos en el bucle
+auto goal = goal_handle->get_goal();
+
+double x = static_cast<double>(goal->a);
+const double b = static_cast<double>(goal->b);
+```
+
+Con lo siguiente publicamos en el tópico del feedback de la acción.
+```cpp
+auto feedback_msg = std::make_shared<VarAction::Feedback>();     // Creamos el objeto de nuestra interfaz que utilizaremos como feedback de la acción
+feedback_msg->entre.x = x - 0.2;
+feedback_msg->entre.y = x - 0.1;
+feedback_msg->entre.z = x;
+
+goal_handle->publish_feedback(feedback_msg);    // Envía periódicamente los valores al tópico /feedback 
+```
+A este tópico se puede suscribir cualquier [nodo subscriptor](https://github.com/IvanCS-Chenfu/ROS2/wiki/Publisher-Subscriber#3-Subscriber) utilizando el tópico ```/<NOMBRE_ACCIÓN>/_action/feedback``` (en este ejemplo ```/Nombre_Accion/_action/feedback```).
+
+Finalmente, cuando se termine la función callback, se enviará el resultado al cliente de la acción.
+```cpp
+auto result = std::make_shared<VarAction::Result>();    // Creamos el objeto de nuestra interfaz que devolveremos al cliente al final del callback.
+result->valores.clear();                                // Hacemos de tipo "array" la variable "valores" de nuestra interfaz
+
+goal_handle->succeed(result);   // "result" se devuelve al cliente cuando el callback finaliza
+```
+
 ## 3.2. Python
+
+Primero [crearemos un nuevo nodo](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos#2-Nodo-Python) de la misma forma que vimos en la página aterior. 
+
+En [este ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/paquete_python/serv_accion.py) nuestro nodo recibirá mensajes de un cliente siguiendo [esta interfaz](https://github.com/IvanCS-Chenfu/ROS2/blob/main/interfaces_paquete_python/action/VarAction.action).
+
+Añadimos esta librería para crear el servidor de la acción.
+```python
+from rclpy.action import ActionServer       # Librería necesaria para crear la acción.
+```
+
+Añadiremos también la interfaz y sus dependencias.
+```python
+from interfaces_paquete_python.action import VarAction      # Añadir interfaz usada en el servicio.
+from geometry_msgs.msg import Vector3                       # Añadir dependencia de la interfaz
+```
+
+
+Creamos el objeto del servicio de la acción añadiendole el tipo de interfaz (```VarAction```), el nombre de la acción (```Nombre_Accion```), y las función callback (```accion_callback```)
+
+```python
+# Creamos el objeto del servidor de la acción añadiendo el tipo de interfaz a utilizar, el nombre de la acción el cual
+# el cliente de la acción debe llamar para acceder a él, y el nombre de la función callback.
+# Esta función se llamará siempre que alguien llame al servicio de la acción
+self.objeto_servicio_accion = ActionServer(self, VarAction, "Nombre_Accion", self.accion_callback)
+```
+
+Función Callback: Se llama cuando el cliente de la acción envía datos al servidor de la acción.
+```python
+def accion_callback(self, goal):
+        
+  feedback_msg = VarAction.Feedback()     # Creamos el objeto de nuestra interfaz que utilizaremos como feedback de la acción
+  feedback_msg.entre = Vector3()          # Hacemos de tipo "Vector3" la variable "entre" de nuestra interfaz.
+        
+  result = VarAction.Result()             # Creamos el objeto de nuestra interfaz que devolveremos al cliente al final del callback.
+  result.valores = []                     # Hacemos de tipo "array" la variable "valores" de nuestra interfaz
+        
+  x = float(goal.request.a)
+  b = goal.request.b
+        
+  # En nuestro feedback devolveremos una variable "Vector3" con los 3 ultimos valores actuales del bucle.
+  while x <= b:
+            
+     feedback_msg.entre.x = x-0.2
+     feedback_msg.entre.y = x-0.1
+     feedback_msg.entre.z = x
+            
+     goal.publish_feedback(feedback_msg)     # Envía periódicamente los valores al tópico /feedback
+            
+     result.valores.append(x)
+            
+     x += 0.1
+            
+     time.sleep(0.5)     # Delay para verlo más claro en el tópico feedback
+            
+  goal.succeed()       # Se ha cumplido el objetivo
+        
+  return result       # Devuelve result al cliente de la acción
+```
+
+Con lo siguiente obtenemos los datos dados por el cliente de la acción:
+```python
+x = float(goal.request.a)
+b = goal.request.b 
+```
+
+Con lo siguiente publicamos en el tópico del feedback de la acción.
+```python
+feedback_msg = VarAction.Feedback()     # Creamos el objeto de nuestra interfaz que utilizaremos como feedback de la acción
+feedback_msg.entre = Vector3()          # Hacemos de tipo "Vector3" la variable "entre" de nuestra interfaz.
+
+feedback_msg.entre.x = x-0.2
+feedback_msg.entre.y = x-0.1
+feedback_msg.entre.z = x
+
+goal.publish_feedback(feedback_msg)     # Envía periódicamente los valores al tópico /feedback
+```
+
+A este tópico se puede suscribir cualquier [nodo subscriptor](https://github.com/IvanCS-Chenfu/ROS2/wiki/Publisher-Subscriber#3-Subscriber) utilizando el tópico ```/<NOMBRE_ACCIÓN>/_action/feedback``` (en este ejemplo ```/Nombre_Accion/_action/feedback```).
+
+Finalmente, cuando se termine la función callback, se enviará el resultado al cliente de la acción.
+```python
+result = VarAction.Result()             # Creamos el objeto de nuestra interfaz que devolveremos al cliente al final del callback.
+result.valores = []                     # Hacemos de tipo "array" la variable "valores" de nuestra interfaz
+
+goal.succeed()       # Se ha cumplido el objetivo
+return result       # Devuelve result al cliente de la acción
+```
+
 # 4. Cliente
 ## 4.1. C++
 ## 4.2. Python
