@@ -17,10 +17,13 @@
 - [6. Comandos](#6-Comandos)
 
 # 1. Qué Es
-Es recomendable ver la hoja de [servicios](https://github.com/IvanCS-Chenfu/ROS2/wiki/Servicio-Cliente) antes de empezar a aprender sobre acciones (ya que son prácticamente lo mismo y muchas de las).
+Es recomendable ver la hoja de [servicios](https://github.com/IvanCS-Chenfu/ROS2/wiki/Servicio-Cliente) antes de empezar a aprender sobre acciones (ya que son prácticamente lo mismo y muchas de las cosas se obviarán).
 
 # 2. Interfaces
+Son prácticamente igual que en los servicios. Las diferencias son las siguientes:
+- Los archivos serán de extensión [```.action```](https://github.com/IvanCS-Chenfu/ROS2/blob/main/interfaces_paquete_python/action/VarAction.action) en vez de ```.srv``` y se encontrarán en un directorio llamado [```/action```](https://github.com/IvanCS-Chenfu/ROS2/tree/main/interfaces_paquete_python/action) en vez de ```/srv```.
 
+-
 # 3. Servidor
 ## 3.1. C++
 ## 3.2. Python
