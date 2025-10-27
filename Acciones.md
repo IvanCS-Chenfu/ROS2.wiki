@@ -48,16 +48,27 @@ Los datos que se encuentran en la parte inferior (debajo de ```---```) son aquel
 # 5. Instalación
 Es exactamente igual que para [servicios](https://github.com/IvanCS-Chenfu/ROS2/wiki/Servicio-Cliente#5-Instalación).
 
-```CMake
-rosidl_generate_interfaces(${PROJECT_NAME}
-  "action/VarAction.action"
+```xml
+<build_depend>rosidl_default_generators</build_depend>
+<exec_depend>rosidl_default_runtime</exec_depend>
+<member_of_group>rosidl_interface_packages</member_of_group>
+```
 
-  DEPENDENCIES geometry_msgs
+```txt
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "action/<NOMBRE_INTERFAZ>.action"
+
+  DEPENDENCIES <DEPENDENCIA_1> <DEPENDENCIA_2> <DEPENDENCIA_3>
 )
 ```
 
-```CMake
+```txt
 rosidl_get_typesupport_target(cpp_typesupport_target ${PROJECT_NAME} "rosidl_typesupport_cpp")
-target_link_libraries(cpp_cli_accion "${cpp_typesupport_target}")
+target_link_libraries(<NOMBRE_EJECUTABLE_ROS2> "${cpp_typesupport_target}")
 ```
+
+```txt
+ament_python_install_package(${PROJECT_NAME}_py PACKAGE_DIR ${PROJECT_NAME})
+```
+
 # 6. Comandos
