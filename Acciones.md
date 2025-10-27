@@ -13,13 +13,12 @@
    - [4.2. Python](#42-Python)
 
 - [5. Instalación](#5-Instalación)
-   - [5.1. Paquete C++](#51-Paquete-C)
-   - [5.2. Paquete Python](#52-Paquete-Python)
 
 - [6. Comandos](#6-Comandos)
 
 # 1. Qué Es
-Es recomendable ver la hoja de [servicios](https://github.com/IvanCS-Chenfu/ROS2/wiki/Servicio-Cliente)
+Es recomendable ver la hoja de [servicios](https://github.com/IvanCS-Chenfu/ROS2/wiki/Servicio-Cliente) antes de empezar a aprender sobre acciones (ya que son prácticamente lo mismo y muchas de las).
+
 # 2. Interfaces
 
 # 3. Servidor
@@ -29,6 +28,5 @@ Es recomendable ver la hoja de [servicios](https://github.com/IvanCS-Chenfu/ROS2
 ## 4.1. C++
 ## 4.2. Python
 # 5. Instalación
-## 5.1. Paquete C++
-## 5.2. Paquete Python
+Es exactamente igual que para [servicios](https://github.com/IvanCS-Chenfu/ROS2/wiki/Servicio-Cliente#5-Instalación)
 # 6. Comandos
