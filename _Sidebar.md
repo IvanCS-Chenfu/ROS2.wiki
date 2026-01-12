@@ -6,7 +6,7 @@
    - [Publisher/Subscriber](https://github.com/IvanCS-Chenfu/ROS2/wiki/Publisher-Subscriber)
    - [Servicio/Cliente](https://github.com/IvanCS-Chenfu/ROS2/wiki/Servicio-Cliente)
    - [Acciones](https://github.com/IvanCS-Chenfu/ROS2/wiki/Acciones)
-   - [Parámetros]()
+   - [Parámetros](https://github.com/IvanCS-Chenfu/ROS2/wiki/Par%C3%A1metros)
    - [Archivo Launch](https://github.com/IvanCS-Chenfu/ROS2/wiki/Archivo-Launch)
    - [Comandos Terminal]()
 - [Home](https://github.com/IvanCS-Chenfu/IvanCS-Chenfu/wiki)
