@@ -180,7 +180,11 @@ def generate_launch_description():
 # 5. Otras Acciones
 ## 5.1. XML
 - Utilizar Valores como Argumentos de Entrada
+Dentro de ```<node ... />``` poner ```args = "<VALOR_ARGUMENTO_1> <VALOR_ARGUMENTO_2>"```. Aquí se muestra un [ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/launch/launch.launch.xml)
 - Utilizar Parámetros
+Separar ```<node ... />``` por ```<node ... > ... </node>```. En el segundo ```...``` poner: ```<param name="<NOMBRE_PARAMETRO_1>" value="<VALOR_PARAMETRO_1>"/>```. Aquí se muestra un [ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/launch/launch.launch.xml)
+- Utilizar YAML
+Separar ```<node ... />``` por ```<node ... > ... </node>```. En el segundo ```...``` poner: ```<rosparam file="$(find-pkg-share <NOMBRE_PAQUETE>)/config/<NOMBRE_YAML>.yaml"/>```. Aquí se muestra un [ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/launch/launch.launch.xml)
 - Remapear tópicos
 ```<remap from="..." to="..."/>```
 - Grupos y Namespace
@@ -211,7 +215,13 @@ se puede (con acciones de set env si están disponibles)
 
 ## 5.2. Python
 - Utilizar Valores como Argumentos de Entrada
+Dentro de ```Node()``` poner ```arguments=[<VALOR_ARGUMENTO_1>, <VALOR_ARGUMENTO_2>],``` Aquí se muestra un [ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/launch/launch.launch.py)
+- Utilizar Argumentos como Argumentos de Entrada
+A demás, en ```return LaunchDescriprion([])```, hay que poner ```declare + <NOMBRE>```. Aquí se muestra un [ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/launch/launch.launch.py)
 - Utilizar Parámetros
+Dentro de ```Node()``` poner ```parameters= [{ '<NOMBRE_PARAMETRO_1>': "<VALOR_PARAMETRO_1>" }],``` Aquí se muestra un [ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/launch/launch.launch.py)
+- Utilizar YAML
+Dentro de ```def generate_launch_description():``` poner ```params_file = PathJoinSubstitution  ([FindPackageShare('paquete_cpp'), 'config', 'params.yaml'])```. Dentro de ```Node()``` poner ```parameters= [params_file]```. Aquí se muestra un [ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/launch/launch.launch.py)
 - Remapear tópicos
 ```remappings=[('from','to')]```
 - Grupos y Namespace
