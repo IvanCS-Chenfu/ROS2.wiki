@@ -21,6 +21,8 @@
 - [6. Comandos](#6-Comandos)
 
 # 1. Qué Es
+Un archivo ```.launch``` es aquel que realiza una lista de acciones seguidas. La acción más común es lanzar un nodo, por ello llamando a un solo archivo ```.launch``` se pueden llamar a todos los nodos que queramos a la vez sin tener que poner ```ros run ...``` varias veces.
+
 
 # 2. Crear Archivo
 ## 2.1. XML
