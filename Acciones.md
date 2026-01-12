@@ -482,5 +482,5 @@ ament_python_install_package(${PROJECT_NAME}_py PACKAGE_DIR ${PROJECT_NAME})
 
 # 6. Comandos
 - ```ros2 action list```: Muestra la lista con los nombres de las acciones activas.
-- ```ros2 action info <NOMBRE_ACCION>: Muestra los clientes y los servicios activos que actúan sobre dicha acción.
-- ```ros2 action send_goal <NOMBRE_ACCION> <DATOS>: Llama al servidor de la acción dándole unos datos.
+- ```ros2 action info <NOMBRE_ACCION>```: Muestra los clientes y los servicios activos que actúan sobre dicha acción.
+- ```ros2 action send_goal <NOMBRE_ACCION> <DATOS>```: Llama al servidor de la acción dándole unos datos.
