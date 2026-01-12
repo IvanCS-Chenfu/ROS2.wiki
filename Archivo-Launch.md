@@ -55,6 +55,13 @@ import os
 from glob import glob
 ```
 
+Los archivos ```.launch.xml``` tienen el siguiente formato:
+```xml
+<launch>
+   <!-- CUERPO -->
+</launch>
+```
+
 ## 2.2. Python
 
 La extensión del archivo será ```<NOMBRE_LAUNCH>.launch.py```. Este archivo es más potente que el XML.
@@ -86,16 +93,153 @@ import os
 from glob import glob
 ```
 
+Los archivos ```.launch.py``` tienen el siguiente formato:
+```xml
+from launch import LaunchDescription
+
+def generate_launch_description():
+    return LaunchDescription([])
+```
+
 # 3. Incluir Nodos
 ## 3.1. XML
+Para incluir varios nodos se escribe lo siguiente:
+```xml
+<launch>
+    <node pkg="<NOMBRE_PAQUETE>" exec="<NOMBRE_EJECUTABLE>" name="<NOMBRE_NODO>"/>
+    <!-- Repetir para cada nodo que queramos ejecutar -->
+</launch>
+```
+
+Para que el nodo muestre mensajes por la terminal se puede poner ```output="screen"```.
+
+Aquí se muestra un [ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/launch/launch.launch.xml)
+
 ## 3.2. Python
+Para incluir varios nodos se escribe lo siguiente:
+```python
+from launch import LaunchDescription
+from launch_ros.actions import Node
+
+def generate_launch_description():
+    <NOMBRE1> = Node(
+                     package='<NOMBRE_PAQUETE>',
+                     executable='<NOMBRE_EJECUTABLE>',
+                     name='<NOMBRE_NODO>'
+                    )
+
+    return LaunchDescription([<NOMBRE1>])
+```
+
+Para que el nodo muestre mensajes por la terminal se puede poner ```output='screen'```.
+
+Aquí se muestra un [ejemplo](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/launch/launch.launch.py)
 
 # 4. Argumentos en Nodos
 ## 4.1. XML
+Al igual que con los parámetro, al llamar al "launch" se le pueden añadir parámetros (se explica como hacerlo en [6. Comandos](#6-Comandos)). Estos argumentos tienen que declararse al principio.
+
+```xml
+<launch>
+    <arg name="<NOMBRE_ARGUMENTO_1>" default="<VALOR_POR_DEFECTO_1>"/>
+    <arg name="<NOMBRE_ARGUMENTO_2>" default="<VALOR_POR_DEFECTO_2>"/>
+
+    <!-- CUERPO -->
+</launch>
+```
+
+Finalmente se podrá usar su valor utilizando:
+```xml
+$(var <NOMBRE_ARGUMENTO_1>)
+$(var <NOMBRE_ARGUMENTO_2>)
+```
+
 ## 4.2. Python
+Al igual que con los parámetro, al llamar al "launch" se le pueden añadir parámetros (se explica como hacerlo en [6. Comandos](#6-Comandos)). Estos argumentos tienen que declararse al principio y se usarán de la siguiente manera.
+
+```python
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+
+def generate_launch_description():
+    NOMBRE_ARGUMENTO_1 = LaunchConfiguration('NOMBRE_ARGUMENTO_1')
+    NOMBRE_ARGUMENTO_2 = LaunchConfiguration('NOMBRE_ARGUMENTO_2')
+
+    declare = [
+        DeclareLaunchArgument('NOMBRE_ARGUMENTO_1', default_value='<VALOR_POR_DEFECTO_1>'),
+        DeclareLaunchArgument('NOMBRE_ARGUMENTO_2', default_value='<VALOR_POR_DEFECTO_2>'),
+    ]
+
+    # CUERPO
+   
+    return LaunchDescription([])
+```
 
 # 5. Otras Acciones
 ## 5.1. XML
+- Utilizar Valores como Argumentos de Entrada
+- Utilizar Parámetros
+- Remapear tópicos
+```<remap from="..." to="..."/>```
+- Grupos y Namespace
+```<group> <push-ros-namespace .../> ... </group>```
+- Reutilizar otro Launch
+```<include file="..."> ... </include>```
+- Condiciones
+```if="..."``` o ```unless="..."```
+- Control del Log y Salida
+```output="screen"``` y ```args="--ros-args --log-level ..."```
+- Ejecutar Procesos que no son nodos ROS
+(según soporte) acciones para ejecutar procesos externos
+- Temporizadores (arranque retrasado)
+más limitado; no es tan común/ergonómico
+- Eventos (reaccionar cuando algo pasa)
+"cuando este proceso termine, lanza otro"
+"si muere X, apaga todo"
+"cuando arranque X, imprime algo"
+en XML normalmente limitado
+- Lifecycle nodes (gestionar estados)
+posible en casos, pero Python suele ser la vía práctica cuando hay lógica.
+- Componentes/Composable Nodes (composición en un proceso)
+existe soporte en ROS 2, pero de nuevo Python suele ser más flexible para componer dinámicamente.
+- Variables de Entorno y Configuración del Sistema
+se puede (con acciones de set env si están disponibles)
+- Resolución de Rutas y "Subtitutions"
+```$(find-pkg-share pkg)``` y ```$(var ...)```
+
 ## 5.2. Python
+- Utilizar Valores como Argumentos de Entrada
+- Utilizar Parámetros
+- Remapear tópicos
+```remappings=[('from','to')]```
+- Grupos y Namespace
+```GroupAction([PushRosNamespace(...), ...])``` o ```namespace='robot1'``` en cada ```Node```.
+- Reutilizar otro Launch
+```IncludeLaunchDescription(...)```
+- Condiciones
+```condition=IfCondition(...)``` o ```UnlessCondition(...)```
+- Control del Log y Salida
+```output='screen'```, ```emulate_tty=True```, ```arguments=[...]```
+- Ejecutar Procesos que no son nodos ROS
+```ExecuteProcess(cmd=[...])```
+- Temporizadores (arranque retrasado)
+```TimerAction(period=3.0, actions=[...])```
+- Eventos (reaccionar cuando algo pasa)
+"cuando este proceso termine, lanza otro"
+"si muere X, apaga todo"
+"cuando arranque X, imprime algo"
+```RegisterEventHandler```, ```OnProcessStart```, ```OnProcessExit```
+- Lifecycle nodes (gestionar estados)
+puedes orquestar activación/configuración con acciones y eventos (muy usado en stacks tipo Nav2)
+- Componentes/Composable Nodes (composición en un proceso)
+```ComposableNodeContainer``` + ```ComposableNode```
+- Variables de Entorno y Configuración del Sistema
+```SetEnvironmentVariable(name=..., value=...)```
+- Resolución de Rutas y "Subtitutions"
+```FindPackageShare```, ```PathJoinSubstitution```, ```LaunchConfiguration```
 
 # 6. Comandos
+- ```ros2 launch <NOMBRE_PAQUETE> <NOMBRE_LAUNCH>.launch.<py/xml>```: Lanza el archivo ```.launch``` con todas las acciones que tenga.
+- ```ros2 launch <NOMBRE_PAQUETE> <NOMBRE_LAUNCH>.launch.<py/xml> <NOMBRE_ARGUMENTO_i>:=<VALOR_ARGUMENTO_i>```: Lanza el archivo ```.launch``` con valores diferentes de los argumentos. Se puede poner más de un argumento.
