@@ -16,6 +16,11 @@
 
 
 # 1. Qué Son
+Los parámetros son valores de un nodo ROS2 los cuales el usuario puede cambiar arbitrariamente en el momento en el que llama al nodo.
+
+Si el usuario llama al nodo de forma normal, el nodo utiliza un valor "por defecto" en dicha variable. Si el usuario le da un valor nuevo al parámetro, el nodo utilizará el valor dado por el usuario.
+
+Se pueden utilizar archivos de parámetros con el fin de guardar todos los parámetros. Esto se realiza con el fin de dar al nodo una gran cantidad de parámetros.
 
 # 2. Crear Nodos
 ## 2.1. C++
