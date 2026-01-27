@@ -37,14 +37,16 @@ Este archivo se creará dentro de un directorio llamado ```/launch``` en el inte
 
 Para añadir el directorio ```/launch``` al paquete se necesitará lo siguiente:
 
-- Archivo CMakeList (paquete C++)
+- Archivo [CMakeList](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_cpp/CMakeLists.txt) (paquete C++)
 ```txt
-install(DIRECTORY launch
+install(DIRECTORY 
+  launch
+
   DESTINATION share/${PROJECT_NAME}
 )
 ```
 
-- Archivo setup (paquete Python)
+- Archivo [setup](https://github.com/IvanCS-Chenfu/ROS2/blob/main/paquete_python/setup.py) (paquete Python)
 Dentro de ```data_files[<>]``` (dentro de ```setup(<>)```), se debe incluir la línea:
 ```python
 (os.path.join('share', package_name, 'launch'), glob('launch/*.launch.*')),
