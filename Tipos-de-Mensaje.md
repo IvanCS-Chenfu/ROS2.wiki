@@ -1,5 +1,5 @@
 # Tipos de Mensaje
 
-El temario se ha ampliado y ahora forma parte de **Interfaces y Tipos de Datos**.
+> Esta página se conserva únicamente por **compatibilidad con enlaces antiguos**. El contenido actualizado forma parte de la nueva arquitectura de la wiki.
 
-➡️ **[Interfaces y Tipos de Datos](https://github.com/IvanCS-Chenfu/ROS2/wiki/Interfaces-y-Tipos-de-Datos)**
+[➡️ Ir a la explicación actual](https://github.com/IvanCS-Chenfu/ROS2/wiki/Interfaces-y-Tipos-de-Datos)

@@ -1,5 +1,5 @@
 # Comandos de Terminal
 
-La referencia de comandos se ha reorganizado como una hoja de **Herramientas e Inspección** para explicar la finalidad de cada comando y no solo listarlo.
+> Esta página se conserva únicamente por **compatibilidad con enlaces antiguos**. El contenido actualizado forma parte de la nueva arquitectura de la wiki.
 
-➡️ **[Herramientas e Inspección](https://github.com/IvanCS-Chenfu/ROS2/wiki/Herramientas-e-Inspeccion)**
+[➡️ Ir a la explicación actual](https://github.com/IvanCS-Chenfu/ROS2/wiki/Herramientas-e-Inspeccion)

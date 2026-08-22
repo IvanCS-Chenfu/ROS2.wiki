@@ -1,5 +1,5 @@
 # Servicio / Cliente
 
-Esta hoja se ha integrado en **Comunicación en ROS 2**.
+> Esta página se conserva únicamente por **compatibilidad con enlaces antiguos**.
 
-➡️ **[Comunicación en ROS 2 → Servicios y Clientes](https://github.com/IvanCS-Chenfu/ROS2/wiki/Comunicacion-en-ROS2#4-servicios-y-clientes)**
+[➡️ Ir a Services y Clients](https://github.com/IvanCS-Chenfu/ROS2/wiki/Comunicacion-en-ROS2-(2)#4-servicios-y-clientes)

@@ -1,236 +1,211 @@
 <a id="inicio"></a>
 
-# ROS 2
+# 🤖 ROS 2
 
-> Guía progresiva de **ROS 2 Iron Irwini sobre Ubuntu 22.04**, orientada a comprender cómo se estructura, comunica, configura y depura un sistema robótico con ROS 2. La programación en C++, Python y Linux se explica solo cuando es imprescindible para entender ROS 2 y se deriva a las wikis de programación cuando corresponde.
+> Wiki de **ROS 2 Iron Irwini sobre Ubuntu 22.04** orientada a aprender desde los fundamentos hasta la construcción, configuración, comunicación, lanzamiento, inspección y transformación de un sistema robótico distribuido.
 
 > [!WARNING]
-> **ROS 2 Iron Irwini alcanzó su fin de vida (EOL) el 4 de diciembre de 2024.** Esta wiki lo utiliza deliberadamente porque es la distribución de referencia del proyecto. Los ejemplos y comandos principales están escritos para **Iron + Ubuntu 22.04**; no debe interpretarse como recomendación para un proyecto nuevo en 2026.
+> **ROS 2 Iron Irwini está EOL.** Iron fue una distribución de soporte estándar y su soporte terminó en 2024. Esta wiki mantiene **Iron + Ubuntu 22.04** deliberadamente porque es el entorno de referencia del proyecto; no debe interpretarse como recomendación para iniciar un proyecto nuevo en 2026.
+
+> **TODO — elemento visual destacado:** añadir una captura o GIF del futuro robot móvil diferencial ejecutándose en Gazebo y siendo inspeccionado desde ROS 2/RViz cuando el Proyecto Final sea desarrollado.
 
 ---
 
-## 📌 Ficha rápida
+## 🧭 Qué encontrarás en esta wiki
 
-| Campo | Información |
+La documentación está organizada para que el lector pueda pasar de una instalación vacía a entender cómo se construye un sistema ROS 2 completo:
+
+- 📦 **Primeros pasos:** instalación, entorno, workspaces, paquetes y construcción.
+- 🧠 **Arquitectura:** nodos, ROS Graph e interfaces.
+- 📡 **Comunicación:** topics, QoS, services y actions.
+- ⚙️ **Configuración y ejecución:** parámetros, YAML, namespaces, remapping y Launch.
+- 🔎 **Inspección:** CLI, RQt, rosbag2, `ros2 doctor`, discovery y diagnóstico.
+- 🧭 **Transformaciones:** TF2 y conexión con la teoría matemática de transformaciones.
+- 🚀 **Proyecto Final:** diseño de un futuro robot diferencial en Gazebo que integrará gran parte de la disciplina, sin implementarlo todavía.
+
+---
+
+## 📚 Explorar la wiki
+
+### 📦 Primeros pasos
+
+| Hoja | Qué encontrarás | Nivel | Enlace |
+|---|---|---|---|
+| Introducción a ROS 2 | Arquitectura general, ROS Graph, RMW/DDS y modelo mental de la disciplina | Básico | [Abrir →](https://github.com/IvanCS-Chenfu/ROS2/wiki/Introduccion-a-ROS2) |
+| Instalación | Iron + Ubuntu 22.04, entorno, herramientas y validación | Básico | [Abrir →](https://github.com/IvanCS-Chenfu/ROS2/wiki/Instalacion) |
+| Workspace y Paquete | underlay/overlay, `colcon`, `ament`, paquetes y dependencias | Básico | [Abrir →](https://github.com/IvanCS-Chenfu/ROS2/wiki/Workspace-y-Paquete) |
+
+### 🧠 Arquitectura
+
+| Hoja | Qué encontrarás | Nivel | Enlace |
+|---|---|---|---|
+| Nodos | ciclo de vida básico, nombres, callbacks, executors, timers y logging | Básico–Intermedio | [Abrir →](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos) |
+| Interfaces y Tipos de Datos | `.msg`, `.srv`, `.action`, interfaces estándar y personalizadas | Básico–Intermedio | [Abrir →](https://github.com/IvanCS-Chenfu/ROS2/wiki/Interfaces-y-Tipos-de-Datos) |
+
+### 📡 Comunicación
+
+| Hoja | Qué encontrarás | Nivel | Enlace |
+|---|---|---|---|
+| Comunicación en ROS 2 | Topics, Publisher/Subscriber, QoS, Services, Actions y criterios de diseño | Básico–Avanzado | [Abrir →](https://github.com/IvanCS-Chenfu/ROS2/wiki/Comunicacion-en-ROS2) |
+
+### ⚙️ Configuración y ejecución
+
+| Hoja | Qué encontrarás | Nivel | Enlace |
+|---|---|---|---|
+| Parámetros | declaración, lectura, YAML, callbacks y uso desde Launch | Intermedio | [Abrir →](https://github.com/IvanCS-Chenfu/ROS2/wiki/Par%C3%A1metros) |
+| Archivo Launch | Python/XML, substitutions, remapping, namespaces, includes, eventos y composición | Intermedio | [Abrir →](https://github.com/IvanCS-Chenfu/ROS2/wiki/Archivo-Launch) |
+
+### 🔎 Herramientas y transformaciones
+
+| Hoja | Qué encontrarás | Nivel | Enlace |
+|---|---|---|---|
+| Herramientas e Inspección | CLI, RQt, rosbag2, `ros2 doctor`, discovery y metodología de depuración | Básico–Intermedio | [Abrir →](https://github.com/IvanCS-Chenfu/ROS2/wiki/Herramientas-e-Inspeccion) |
+| TF2 | frames, árbol TF, broadcasters, listeners, buffer y tiempo | Intermedio | [Abrir →](https://github.com/IvanCS-Chenfu/ROS2/wiki/TF2) |
+
+### 🚀 Proyectos
+
+| Hoja | Qué encontrarás | Nivel | Enlace |
+|---|---|---|---|
+| Proyecto Final | diseño del futuro robot diferencial ROS 2 + Gazebo y mapa de conceptos integrados | Avanzado | [Abrir →](https://github.com/IvanCS-Chenfu/ROS2/wiki/Proyecto-Final) |
+
+---
+
+## 🧠 Mapa de la wiki
+
+```mermaid
+flowchart LR
+    R["ROS 2"]
+    I["Introducción"]
+    INS["Instalación"]
+    W["Workspace y paquetes"]
+    N["Nodos"]
+    D["Interfaces"]
+    C["Comunicación"]
+    P["Parámetros"]
+    L["Launch"]
+    H["Herramientas"]
+    T["TF2"]
+    PF["Proyecto Final"]
+    GZ["Gazebo"]
+    MM["Matrices de Transformación"]
+
+    R --> I --> INS --> W --> N --> D --> C
+    C --> P --> L --> H --> T
+    W --> PF
+    N --> PF
+    D --> PF
+    C --> PF
+    P --> PF
+    L --> PF
+    H --> PF
+    T --> PF
+    GZ --> PF
+    MM --> T
+
+    click I "https://github.com/IvanCS-Chenfu/ROS2/wiki/Introduccion-a-ROS2" "Abrir Introducción"
+    click INS "https://github.com/IvanCS-Chenfu/ROS2/wiki/Instalacion" "Abrir Instalación"
+    click W "https://github.com/IvanCS-Chenfu/ROS2/wiki/Workspace-y-Paquete" "Abrir Workspace y Paquete"
+    click N "https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos" "Abrir Nodos"
+    click D "https://github.com/IvanCS-Chenfu/ROS2/wiki/Interfaces-y-Tipos-de-Datos" "Abrir Interfaces"
+    click C "https://github.com/IvanCS-Chenfu/ROS2/wiki/Comunicacion-en-ROS2" "Abrir Comunicación"
+    click P "https://github.com/IvanCS-Chenfu/ROS2/wiki/Par%C3%A1metros" "Abrir Parámetros"
+    click L "https://github.com/IvanCS-Chenfu/ROS2/wiki/Archivo-Launch" "Abrir Launch"
+    click H "https://github.com/IvanCS-Chenfu/ROS2/wiki/Herramientas-e-Inspeccion" "Abrir Herramientas"
+    click T "https://github.com/IvanCS-Chenfu/ROS2/wiki/TF2" "Abrir TF2"
+    click PF "https://github.com/IvanCS-Chenfu/ROS2/wiki/Proyecto-Final" "Abrir Proyecto Final"
+    click GZ "https://github.com/IvanCS-Chenfu/Gazebo/wiki" "Abrir Gazebo"
+    click MM "https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki/Matrices-de-Transformaci%C3%B3n" "Abrir Matrices de Transformación"
+```
+
+El índice anterior responde **qué hojas existen**; este mapa muestra **cómo dependen unas de otras** y cómo confluyen en el futuro proyecto integrador.
+
+---
+
+## 🚀 Proyecto Final
+
+### Robot móvil diferencial ROS 2 + Gazebo
+
+El Proyecto Final **no se implementa en esta versión de la wiki**. Su función actual es definir una meta integradora que permita orientar ejemplos, conexiones y futuras ampliaciones.
+
+El sistema previsto utilizará, cuando se desarrolle:
+
+- un robot móvil diferencial simulado en Gazebo;
+- nodos propios en C++ y/o Python;
+- topics de sensores y comandos;
+- QoS escogido conscientemente;
+- al menos un servicio;
+- al menos una acción con feedback y cancelación;
+- parámetros cargados desde YAML;
+- uno o varios launch files;
+- TF2 entre `map`, `odom`, `base_link` y sensores;
+- herramientas de inspección, grabación y diagnóstico.
+
+[📘 Ver diseño del Proyecto Final →](https://github.com/IvanCS-Chenfu/ROS2/wiki/Proyecto-Final)
+
+---
+
+<a id="ruta-aprendizaje"></a>
+
+## 🛣️ Cómo recorrer esta wiki
+
+```mermaid
+flowchart LR
+    A["Introducción"] --> B["Instalación"] --> C["Workspace"] --> D["Nodos"] --> E["Interfaces"] --> F["Comunicación"] --> G["Parámetros"] --> H["Launch"] --> I["Herramientas"] --> J["TF2"] --> K["Proyecto Final"]
+
+    click A "https://github.com/IvanCS-Chenfu/ROS2/wiki/Introduccion-a-ROS2" "Empezar"
+    click B "https://github.com/IvanCS-Chenfu/ROS2/wiki/Instalacion" "Instalación"
+    click C "https://github.com/IvanCS-Chenfu/ROS2/wiki/Workspace-y-Paquete" "Workspace"
+    click D "https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos" "Nodos"
+    click E "https://github.com/IvanCS-Chenfu/ROS2/wiki/Interfaces-y-Tipos-de-Datos" "Interfaces"
+    click F "https://github.com/IvanCS-Chenfu/ROS2/wiki/Comunicacion-en-ROS2" "Comunicación"
+    click G "https://github.com/IvanCS-Chenfu/ROS2/wiki/Par%C3%A1metros" "Parámetros"
+    click H "https://github.com/IvanCS-Chenfu/ROS2/wiki/Archivo-Launch" "Launch"
+    click I "https://github.com/IvanCS-Chenfu/ROS2/wiki/Herramientas-e-Inspeccion" "Herramientas"
+    click J "https://github.com/IvanCS-Chenfu/ROS2/wiki/TF2" "TF2"
+    click K "https://github.com/IvanCS-Chenfu/ROS2/wiki/Proyecto-Final" "Proyecto Final"
+```
+
+La ruta es recomendada, no obligatoria. Un lector que ya conozca ROS 2 puede entrar directamente en una hoja concreta y utilizar su ficha rápida, requisitos, índice, mapas y conexiones.
+
+---
+
+## 🌐 Conexiones con otras wikis
+
+```mermaid
+flowchart LR
+    R["ROS 2"]
+    G["Gazebo"]
+    M["Métodos Matemáticos"]
+    P["Programación"]
+    V["Visión por Computador"]
+    MR["Robot Manipulador"]
+
+    R --> G
+    R --> M
+    R --> P
+    R --> V
+    R --> MR
+
+    click G "https://github.com/IvanCS-Chenfu/Gazebo/wiki" "Abrir Gazebo"
+    click M "https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki" "Abrir Métodos Matemáticos"
+    click P "https://github.com/IvanCS-Chenfu/Programacion/wiki" "Abrir Programación"
+    click V "https://github.com/IvanCS-Chenfu/OpenCV/wiki" "Abrir Visión por Computador"
+    click MR "https://github.com/IvanCS-Chenfu/Manipulator-Robot/wiki" "Abrir Robot Manipulador"
+```
+
+| Wiki | Relación con ROS 2 |
 |---|---|
-| Disciplina | Robótica / Middleware robótico |
-| Tema | ROS 2 |
-| Distribución | Iron Irwini |
-| Sistema operativo | Ubuntu 22.04 Jammy |
-| Nivel | Introducción → Intermedio |
-| Requisitos | Uso básico de terminal; lectura básica de código |
-| Lenguajes usados | C++ (`rclcpp`), Python (`rclpy`), Bash, XML, YAML |
-| Repositorio de ejemplos | [https://github.com/IvanCS-Chenfu/ROS2](https://github.com/IvanCS-Chenfu/ROS2) |
-| Aplicaciones | Robots móviles, manipuladores, percepción, navegación, control, simulación |
+| [Gazebo](https://github.com/IvanCS-Chenfu/Gazebo/wiki) | Simulación del robot, sensores, actuadores y futuro Proyecto Final |
+| [Métodos Matemáticos](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki) | Base matemática de transformaciones, rotaciones y geometría empleada por TF2 |
+| [Programación](https://github.com/IvanCS-Chenfu/Programacion/wiki) | C++, Python y Linux necesarios para implementar nodos y herramientas |
+| [Visión por Computador](https://github.com/IvanCS-Chenfu/OpenCV/wiki) | Integración de cámaras y algoritmos de percepción mediante nodos ROS 2 |
+| [Robot Manipulador](https://github.com/IvanCS-Chenfu/Manipulator-Robot/wiki) | Aplicación de comunicación, TF2, control y simulación a manipuladores |
 
 ---
 
-## 🧭 Antes de leer esta wiki
+## 🔗 Accesos rápidos
 
-No es necesario dominar C++, Python o Linux para comenzar ROS 2, pero algunos fragmentos utilizan conceptos de programación que **no se desarrollan aquí en profundidad**:
-
-- [Python](https://github.com/IvanCS-Chenfu/Programacion/wiki/Python) — sintaxis, funciones, clases, objetos e imports.
-- [C++](https://github.com/IvanCS-Chenfu/Programacion/wiki/Cpp) — clases, objetos, cabeceras, punteros inteligentes y STL.
-- [Linux](https://github.com/IvanCS-Chenfu/Programacion/wiki/Linux) — terminal, rutas, permisos, variables de entorno y Bash.
-
-Cuando uno de esos conceptos sea necesario se dará una explicación de una o dos frases y se enlazará a la wiki correspondiente.
-
----
-
-<a id="indice"></a>
-
-## 📑 Índice general de ROS 2
-
-1. [Instalación](https://github.com/IvanCS-Chenfu/ROS2/wiki/Instalacion)
-2. [Workspace y Paquete](https://github.com/IvanCS-Chenfu/ROS2/wiki/Workspace-y-Paquete)
-3. [Nodos](https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos)
-4. [Interfaces y Tipos de Datos](https://github.com/IvanCS-Chenfu/ROS2/wiki/Interfaces-y-Tipos-de-Datos)
-5. [Comunicación en ROS 2](https://github.com/IvanCS-Chenfu/ROS2/wiki/Comunicacion-en-ROS2)
-6. [Parámetros](https://github.com/IvanCS-Chenfu/ROS2/wiki/Par%C3%A1metros)
-7. [Archivo Launch](https://github.com/IvanCS-Chenfu/ROS2/wiki/Archivo-Launch)
-8. [Herramientas e Inspección](https://github.com/IvanCS-Chenfu/ROS2/wiki/Herramientas-e-Inspeccion)
-9. [TF2](https://github.com/IvanCS-Chenfu/ROS2/wiki/TF2)
-
----
-
-## 🧠 Mapa general de aprendizaje
-
-```mermaid
-flowchart LR
-    R[ROS 2]
-    I[1. Instalación]
-    W[2. Workspace y Paquetes]
-    N[3. Nodos]
-    D[4. Interfaces y Datos]
-    C[5. Comunicación]
-    P[6. Parámetros]
-    L[7. Launch]
-    H[8. Herramientas]
-    T[9. TF2]
-
-    R --> I --> W --> N --> D --> C --> P --> L --> H --> T
-
-    C --> Q[QoS]
-    C --> TOP[Topics]
-    C --> SRV[Services]
-    C --> ACT[Actions]
-    T --> M[Matrices de Transformación]
-
-    click I "https://github.com/IvanCS-Chenfu/ROS2/wiki/Instalacion" "Ir a Instalación"
-    click W "https://github.com/IvanCS-Chenfu/ROS2/wiki/Workspace-y-Paquete" "Ir a Workspace y Paquete"
-    click N "https://github.com/IvanCS-Chenfu/ROS2/wiki/Nodos" "Ir a Nodos"
-    click D "https://github.com/IvanCS-Chenfu/ROS2/wiki/Interfaces-y-Tipos-de-Datos" "Ir a Interfaces"
-    click C "https://github.com/IvanCS-Chenfu/ROS2/wiki/Comunicacion-en-ROS2" "Ir a Comunicación"
-    click P "https://github.com/IvanCS-Chenfu/ROS2/wiki/Par%C3%A1metros" "Ir a Parámetros"
-    click L "https://github.com/IvanCS-Chenfu/ROS2/wiki/Archivo-Launch" "Ir a Launch"
-    click H "https://github.com/IvanCS-Chenfu/ROS2/wiki/Herramientas-e-Inspeccion" "Ir a Herramientas"
-    click T "https://github.com/IvanCS-Chenfu/ROS2/wiki/TF2" "Ir a TF2"
-    click M "https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki/Matrices-de-Transformaci%C3%B3n" "Ir a Matrices de Transformación"
-```
-
----
-
-<a id="1-que-es-ros-2"></a>
-
-# 1. ¿Qué es ROS 2?
-
-## Bibliografía y enlaces de interés
-
-- [ROS 2 Documentation — Iron](https://docs.ros.org/en/iron/index.html) — Documentación oficial de la distribución usada en esta wiki.
-- [ROS 2 Concepts](https://docs.ros.org/en/iron/Concepts.html) — Índice conceptual de la arquitectura y mecanismos de ROS 2.
-- [ROS 2 design, architecture and uses](https://arxiv.org/abs/2211.07752) — Visión general de las decisiones de diseño y uso de ROS 2.
-
-ROS 2 significa **Robot Operating System 2**, pero no es un sistema operativo en el sentido de Ubuntu o Windows. Es un conjunto de librerías, herramientas, convenciones y middleware que permite construir un robot como un sistema de componentes independientes que se comunican entre sí.
-
-> **Idea clave:**  
-> ROS 2 permite dividir un robot complejo en programas pequeños y especializados, conectarlos mediante interfaces conocidas y observar su estado durante la ejecución.
-
-<a id="1-1-sistema-distribuido"></a>
-
-## 1.1. Un robot como sistema distribuido
-
-Un robot puede contener procesos separados para cámara, LiDAR, localización, planificación, control o interfaz de usuario. ROS 2 proporciona un **grafo de computación** donde esos procesos y sus mecanismos de comunicación pueden descubrirse y relacionarse.
-
-```mermaid
-flowchart LR
-    CAM[Nodo cámara] -->|Image| VIS[Nodo percepción]
-    LID[Nodo LiDAR] -->|LaserScan| LOC[Nodo localización]
-    VIS --> PLAN[Nodo planificación]
-    LOC --> PLAN
-    PLAN -->|Twist| CTRL[Nodo control]
-```
-
-<a id="1-2-client-libraries"></a>
-
-## 1.2. `rclcpp` y `rclpy`
-
-ROS 2 puede utilizarse desde distintos lenguajes mediante **client libraries**. En esta wiki se trabajan principalmente:
-
-| Lenguaje | Librería ROS 2 | Uso en el repositorio |
-|---|---|---|
-| C++ | `rclcpp` | `paquete_cpp/src/*.cpp` |
-| Python | `rclpy` | `paquete_python/paquete_python/*.py` |
-
-Los conceptos ROS 2 son los mismos: un publisher sigue siendo un publisher y un servicio sigue siendo un servicio. Lo que cambia es la sintaxis de la API.
-
-<a id="1-3-rmw-dds"></a>
-
-## 1.3. RMW y DDS: qué hay debajo
-
-ROS 2 define una capa **RMW (ROS Middleware)** que permite utilizar diferentes implementaciones de middleware. Muchas distribuciones se apoyan en DDS para descubrimiento y transporte de datos.
-
-Para empezar no es necesario aprender DDS. Lo importante es comprender que mecanismos como descubrimiento, transporte o políticas de **QoS** no dependen de un servidor maestro central como ocurría en ROS 1.
-
-> **Más adelante:**  
-> [Comunicación en ROS 2 → QoS](https://github.com/IvanCS-Chenfu/ROS2/wiki/Comunicacion-en-ROS2#3-quality-of-service-qos)
-
----
-
-<a id="2-recorrido-recomendado"></a>
-
-# 2. Recorrido recomendado
-
-## Bibliografía y enlaces de interés
-
-- [ROS 2 Tutorials — Iron](https://docs.ros.org/en/iron/Tutorials.html) — Tutoriales oficiales organizados por dificultad.
-- [ROS 2 Concepts — Iron](https://docs.ros.org/en/iron/Concepts.html) — Referencia conceptual para profundizar en cada mecanismo.
-
-La wiki está ordenada para que cada hoja utilice conceptos de las anteriores:
-
-1. **Instalación** prepara el entorno Iron.
-2. **Workspace y Paquete** enseña dónde vive el software ROS 2 y cómo se construye.
-3. **Nodos** introduce las unidades de ejecución.
-4. **Interfaces** define la estructura de los datos que intercambian.
-5. **Comunicación** conecta nodos mediante topics, services y actions.
-6. **Parámetros** configura nodos sin recompilarlos.
-7. **Launch** describe y arranca sistemas completos.
-8. **Herramientas** permite inspeccionar y depurar lo anterior.
-9. **TF2** aplica ROS 2 a sistemas de referencia, pieza fundamental de la robótica.
-
----
-
-<a id="3-repositorio-de-ejemplos"></a>
-
-# 3. Repositorio de ejemplos
-
-## Bibliografía y enlaces de interés
-
-- [Repositorio ROS2 del proyecto](https://github.com/IvanCS-Chenfu/ROS2) — Código que acompaña a las explicaciones de esta wiki.
-
-El repositorio actual contiene tres bloques principales:
-
-```text
-ROS2/
-├── paquete_cpp/
-│   ├── src/                  # Nodos C++
-│   ├── paquete_cpp/          # Nodos Python instalados desde ament_cmake
-│   ├── config/
-│   ├── launch/
-│   ├── srv/
-│   └── action/
-├── paquete_python/
-│   ├── paquete_python/       # Nodos Python de ament_python
-│   ├── config/
-│   └── launch/
-└── interfaces_paquete_python/
-    ├── srv/
-    └── action/
-```
-
-La wiki utilizará fragmentos pequeños para explicar una idea y enlazará el archivo completo en GitHub.
-
-> [!NOTE]
-> Algunos ejemplos actuales contienen detalles que se corregirán en una segunda fase. Cuando eso ocurra, la wiki los marcará como **mejora pendiente** en lugar de presentar el comportamiento como correcto.
-
----
-
-<a id="4-convenciones-de-la-wiki"></a>
-
-# 4. Convenciones de esta wiki
-
-## Bibliografía y enlaces de interés
-
-- [Guía de hojas explicativas del proyecto](https://github.com/IvanCS-Chenfu/IvanCS-Chenfu/blob/main/03_guia_hoja_explicativa.md) — Reglas de estructura, navegación, enlaces, código y recursos.
-
-- La numeración representa **conceptos del temario**, no una plantilla artificial de “teoría/código/resultado”.
-- Los ejemplos largos viven en el repositorio; la wiki enseña la parte relevante.
-- Las imágenes existentes se conservan cuando siguen aportando información.
-- Los recursos nuevos que todavía no existen se indican con `TODO` y se crearán página por página en la segunda fase.
-- Las dudas puramente lingüísticas se derivan a las wikis de C++, Python o Linux.
-- Los conceptos matemáticos de TF2 se derivan a [Matrices de Transformación](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki/Matrices-de-Transformaci%C3%B3n).
-
----
-
-<a id="continuacion"></a>
-
-## ➡️ Continuación de la hoja
-
-### [1. Instalación →](https://github.com/IvanCS-Chenfu/ROS2/wiki/Instalacion)
-
-> **Siguiente lectura recomendada:**  
-> [1. Instalación](https://github.com/IvanCS-Chenfu/ROS2/wiki/Instalacion)
-
----
-
-[⬆️ Volver al índice](#indice)  
-[🏠 Volver a ROS 2](https://github.com/IvanCS-Chenfu/ROS2/wiki)
+- 📚 [Empezar por Introducción a ROS 2](https://github.com/IvanCS-Chenfu/ROS2/wiki/Introduccion-a-ROS2)
+- 🛣️ [Seguir la ruta de aprendizaje](#ruta-aprendizaje)
+- 🚀 [Ver el diseño del Proyecto Final](https://github.com/IvanCS-Chenfu/ROS2/wiki/Proyecto-Final)
+- 🏠 [Volver a la Wiki Principal](https://github.com/IvanCS-Chenfu/IvanCS-Chenfu/wiki)

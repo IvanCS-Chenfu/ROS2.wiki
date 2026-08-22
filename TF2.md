@@ -35,28 +35,75 @@ Esta hoja se centra en **cómo ROS 2 representa, publica, almacena y consulta es
 
 ## 📑 Índice
 
-1. [Por qué necesita TF2 un robot](#1-por-que-necesita-tf2-un-robot)
+1. [¿Por qué necesita TF2 un robot?](#1-por-que-necesita-tf2-un-robot)
 2. [Frames y árbol TF](#2-frames-y-arbol-tf)
-3. [TransformStamped](#3-transformstamped)
+3. [`TransformStamped`](#3-transformstamped)
 4. [Transformaciones estáticas y dinámicas](#4-transformaciones-estaticas-y-dinamicas)
+   - [4.1. Estáticas](#4-1-estaticas)
+   - [4.2. Dinámicas](#4-2-dinamicas)
 5. [Broadcasters](#5-broadcasters)
-6. [Buffer y TransformListener](#6-buffer-y-transformlistener)
+6. [Buffer y `TransformListener`](#6-buffer-y-transformlistener)
 7. [Tiempo en TF2](#7-tiempo-en-tf2)
 8. [Herramientas de inspección](#8-herramientas-de-inspeccion)
 9. [Convenciones y errores habituales](#9-convenciones-y-errores-habituales)
 10. [Ejemplo futuro del repositorio](#10-ejemplo-futuro-del-repositorio)
+11. [Conexión con el futuro robot diferencial](#conexion-proyecto-final)
 
 ---
+
+## 🧠 Mapa mental general de la hoja
+
+```mermaid
+flowchart LR
+    H["TF2"]
+    H --> A1["1. ¿Por qué necesita TF2 un robot?"]
+    click A1 "https://github.com/IvanCS-Chenfu/ROS2/wiki/TF2#1-por-que-necesita-tf2-un-robot" "Ir a 1"
+    H --> A2["2. Frames y árbol TF"]
+    click A2 "https://github.com/IvanCS-Chenfu/ROS2/wiki/TF2#2-frames-y-arbol-tf" "Ir a 2"
+    H --> A3["3. `TransformStamped`"]
+    click A3 "https://github.com/IvanCS-Chenfu/ROS2/wiki/TF2#3-transformstamped" "Ir a 3"
+    H --> A4["4. Transformaciones estáticas y dinámicas"]
+    click A4 "https://github.com/IvanCS-Chenfu/ROS2/wiki/TF2#4-transformaciones-estaticas-y-dinamicas" "Ir a 4"
+    H --> A5["5. Broadcasters"]
+    click A5 "https://github.com/IvanCS-Chenfu/ROS2/wiki/TF2#5-broadcasters" "Ir a 5"
+    H --> A6["6. Buffer y `TransformListener`"]
+    click A6 "https://github.com/IvanCS-Chenfu/ROS2/wiki/TF2#6-buffer-y-transformlistener" "Ir a 6"
+    H --> A7["7. Tiempo en TF2"]
+    click A7 "https://github.com/IvanCS-Chenfu/ROS2/wiki/TF2#7-tiempo-en-tf2" "Ir a 7"
+    H --> A8["8. Herramientas de inspección"]
+    click A8 "https://github.com/IvanCS-Chenfu/ROS2/wiki/TF2#8-herramientas-de-inspeccion" "Ir a 8"
+    H --> A9["9. Convenciones y errores habituales"]
+    click A9 "https://github.com/IvanCS-Chenfu/ROS2/wiki/TF2#9-convenciones-y-errores-habituales" "Ir a 9"
+    H --> A10["10. Ejemplo futuro del repositorio"]
+    click A10 "https://github.com/IvanCS-Chenfu/ROS2/wiki/TF2#10-ejemplo-futuro-del-repositorio" "Ir a 10"
+    H --> A11["11. Conexión con el futuro robot diferencial"]
+    click A11 "https://github.com/IvanCS-Chenfu/ROS2/wiki/TF2#conexion-proyecto-final" "Ir a 11"
+```
+---
+
 
 <a id="1-por-que-necesita-tf2-un-robot"></a>
 
 # 1. ¿Por qué necesita TF2 un robot?
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [Introduction to tf2](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Introduction-To-Tf2.html) — Introducción oficial a TF2.
 - [tf2 package](https://docs.ros.org/en/iron/p/tf2/) — Referencia del paquete base.
 
+
+- [ROS 2 Documentation — Iron](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Tf2-Main.html) — Referencia oficial/complementaria para situar este apartado en ROS 2 Iron.
+
+## 🧠 Mapa del apartado 1
+
+```mermaid
+flowchart LR
+    S1["1. ¿Por qué necesita TF2 un robot?"]
+    S1 --> S1_1["Frames"]
+    S1 --> S1_2["Broadcasters"]
+    S1 --> S1_3["Buffer"]
+    S1 --> S1_4["Tiempo"]
+```
 Un robot puede medir el mismo entorno desde muchos frames:
 
 ```text
@@ -74,15 +121,38 @@ Si un obstáculo está expresado en `laser_link` pero el planificador trabaja en
 
 ---
 
+
+## 📝 Mini resumen del apartado 1
+
+En este apartado se ha desarrollado **¿Por qué necesita TF2 un robot?**. Antes de continuar, el lector debería poder explicar su propósito y reconocer los siguientes puntos:
+
+- **Qué representa:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se configura:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se utiliza:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se verifica:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+
 <a id="2-frames-y-arbol-tf"></a>
 
 # 2. Frames y árbol TF
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [tf2 tutorials](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Tf2-Main.html) — Tutoriales oficiales de broadcasters/listeners.
 - [REP 105](https://www.ros.org/reps/rep-0105.html) — Convenciones de frames para robots móviles.
 
+
+- [ROS 2 Tutorials — Iron](https://docs.ros.org/en/iron/p/tf2/) — Referencia oficial/complementaria para situar este apartado en ROS 2 Iron.
+
+## 🧠 Mapa del apartado 2
+
+```mermaid
+flowchart LR
+    S2["2. Frames y árbol TF"]
+    S2 --> S2_1["Padre"]
+    S2 --> S2_2["Hijo"]
+    S2 --> S2_3["Transformación"]
+    S2 --> S2_4["Cadena"]
+```
 Cada relación tiene un frame padre y uno hijo:
 
 ```text
@@ -96,25 +166,49 @@ Ejemplo típico de robot móvil:
 
 ```mermaid
 flowchart LR
-    MAP[map] --> ODOM[odom]
-    ODOM --> BASE[base_link]
-    BASE --> LASER[laser_link]
-    BASE --> CAM[camera_link]
-    BASE --> IMU[imu_link]
+    MAP["map"] --> ODOM["odom"]
+    ODOM --> BASE["base_link"]
+    BASE --> LASER["laser_link"]
+    BASE --> CAM["camera_link"]
+    BASE --> IMU["imu_link"]
 ```
 
 La semántica matemática de composición se encuentra en [Matrices de Transformación → Concatenación](https://github.com/IvanCS-Chenfu/M-todos-Matem-ticos/wiki/Matrices-de-Transformaci%C3%B3n#57-concatenación-de-transformaciones-homogéneas).
 
 ---
 
+
+## 📝 Mini resumen del apartado 2
+
+En este apartado se ha desarrollado **Frames y árbol TF**. Antes de continuar, el lector debería poder explicar su propósito y reconocer los siguientes puntos:
+
+- **Qué representa:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se configura:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se utiliza:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se verifica:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+
 <a id="3-transformstamped"></a>
 
 # 3. `TransformStamped`
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [geometry_msgs TransformStamped](https://docs.ros.org/en/iron/p/geometry_msgs/msg/TransformStamped.html) — Mensaje usado para una transformación con timestamp y frames.
 
+
+- [ROS 2 Documentation — Iron](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Tf2-Main.html) — Referencia oficial/complementaria para situar este apartado en ROS 2 Iron.
+- [ROS 2 Tutorials — Iron](https://docs.ros.org/en/iron/p/tf2/) — Referencia oficial/complementaria para situar este apartado en ROS 2 Iron.
+
+## 🧠 Mapa del apartado 3
+
+```mermaid
+flowchart LR
+    S3["3. `TransformStamped`"]
+    S3 --> S3_1["Traslación"]
+    S3 --> S3_2["Rotación"]
+    S3 --> S3_3["Timestamp"]
+    S3 --> S3_4["Frames"]
+```
 Una transformación ROS 2 contiene conceptualmente:
 
 ```text
@@ -129,18 +223,51 @@ TF2 usa cuaterniones para representar orientación en mensajes. La wiki de ROS 2
 
 ---
 
+
+## 📝 Mini resumen del apartado 3
+
+En este apartado se ha desarrollado **`TransformStamped`**. Antes de continuar, el lector debería poder explicar su propósito y reconocer los siguientes puntos:
+
+- **Qué representa:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se configura:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se utiliza:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se verifica:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+
 <a id="4-transformaciones-estaticas-y-dinamicas"></a>
 
 # 4. Transformaciones estáticas y dinámicas
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [Static broadcaster Python](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Static-Broadcaster-Py.html) — Publicación de transformaciones constantes.
 - [Broadcaster Python](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Broadcaster-Py.html) — Publicación de transformaciones variables.
 
+
+- [ROS 2 Documentation — Iron](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Tf2-Main.html) — Referencia oficial/complementaria para situar este apartado en ROS 2 Iron.
+
+## 🧠 Mapa del apartado 4
+
+```mermaid
+flowchart LR
+    S4["4. Transformaciones estáticas y dinámicas"]
+    S4 --> S4_1["4.1. Estáticas"]
+    S4 --> S4_2["4.2. Dinámicas"]
+```
 <a id="4-1-estaticas"></a>
 
 ## 4.1. Estáticas
+
+### 🧠 Mapa del subapartado
+
+```mermaid
+flowchart LR
+    SUB4_1_1["4.1. Estáticas"]
+    SUB4_1_1 --> SUB4_1_1_1["frame padre"]
+    SUB4_1_1 --> SUB4_1_1_2["frame hijo"]
+    SUB4_1_1 --> SUB4_1_1_3["transform"]
+    SUB4_1_1 --> SUB4_1_1_4["/tf_static"]
+```
+
 
 Relaciones que no cambian durante la ejecución, por ejemplo:
 
@@ -156,6 +283,18 @@ Se distribuyen normalmente mediante `/tf_static` y un `StaticTransformBroadcaste
 
 ## 4.2. Dinámicas
 
+### 🧠 Mapa del subapartado
+
+```mermaid
+flowchart LR
+    SUB4_2_2["4.2. Dinámicas"]
+    SUB4_2_2 --> SUB4_2_2_1["frame padre"]
+    SUB4_2_2 --> SUB4_2_2_2["frame hijo"]
+    SUB4_2_2 --> SUB4_2_2_3["timestamp"]
+    SUB4_2_2 --> SUB4_2_2_4["/tf"]
+```
+
+
 Relaciones que evolucionan, por ejemplo:
 
 ```text
@@ -168,15 +307,36 @@ Se publican de forma periódica y se transportan por `/tf`.
 
 ---
 
+
+## 📝 Mini resumen del apartado 4
+
+En este apartado se ha desarrollado **Transformaciones estáticas y dinámicas**. Antes de continuar, el lector debería poder explicar su propósito y reconocer los siguientes puntos:
+
+- **4.1. Estáticas:** debe poder relacionarse con el objetivo general de **Transformaciones estáticas y dinámicas** y verificarse mediante el procedimiento o herramienta explicada en el subapartado.
+- **4.2. Dinámicas:** debe poder relacionarse con el objetivo general de **Transformaciones estáticas y dinámicas** y verificarse mediante el procedimiento o herramienta explicada en el subapartado.
+
 <a id="5-broadcasters"></a>
 
 # 5. Broadcasters
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [Writing a tf2 broadcaster C++](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Broadcaster-Cpp.html) — Broadcaster C++.
 - [Writing a tf2 broadcaster Python](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Broadcaster-Py.html) — Broadcaster Python.
 
+
+- [ROS 2 Documentation — Iron](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Tf2-Main.html) — Referencia oficial/complementaria para situar este apartado en ROS 2 Iron.
+
+## 🧠 Mapa del apartado 5
+
+```mermaid
+flowchart LR
+    S5["5. Broadcasters"]
+    S5 --> S5_1["Concepto"]
+    S5 --> S5_2["Configuración"]
+    S5 --> S5_3["Ejecución"]
+    S5 --> S5_4["Verificación"]
+```
 Python conceptual:
 
 ```python
@@ -203,25 +363,48 @@ C++ conceptual:
 
 ---
 
+
+## 📝 Mini resumen del apartado 5
+
+En este apartado se ha desarrollado **Broadcasters**. Antes de continuar, el lector debería poder explicar su propósito y reconocer los siguientes puntos:
+
+- **Qué representa:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se configura:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se utiliza:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se verifica:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+
 <a id="6-buffer-y-transformlistener"></a>
 
 # 6. Buffer y `TransformListener`
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [Writing a tf2 listener Python](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Listener-Py.html) — Consulta de transformaciones en Python.
 - [Writing a tf2 listener C++](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Listener-Cpp.html) — Consulta de transformaciones en C++.
 
+
+- [ROS 2 Documentation — Iron](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Tf2-Main.html) — Referencia oficial/complementaria para situar este apartado en ROS 2 Iron.
+
+## 🧠 Mapa del apartado 6
+
+```mermaid
+flowchart LR
+    S6["6. Buffer y `TransformListener`"]
+    S6 --> S6_1["Traslación"]
+    S6 --> S6_2["Rotación"]
+    S6 --> S6_3["Timestamp"]
+    S6 --> S6_4["Frames"]
+```
 El listener recibe transformaciones y las guarda en un **Buffer**. El programa consulta el buffer cuando necesita una relación.
 
 ```mermaid
 flowchart LR
-    B1[Broadcaster odom→base_link] --> TF[/tf]
-    B2[Static broadcaster base_link→laser] --> TFS[/tf_static]
-    TF --> L[TransformListener]
+    B1["Broadcaster odom→base_link"] --> TF["/tf"]
+    B2["Static broadcaster base_link→laser"] --> TFS["/tf_static"]
+    TF --> L["TransformListener"]
     TFS --> L
-    L --> BUF[Buffer]
-    APP[Aplicación] -->|lookupTransform| BUF
+    L --> BUF["Buffer"]
+    APP["Aplicación"] -->|lookupTransform| BUF
 ```
 
 Python conceptual:
@@ -242,14 +425,38 @@ transform = self.tf_buffer.lookup_transform(
 
 ---
 
+
+## 📝 Mini resumen del apartado 6
+
+En este apartado se ha desarrollado **Buffer y `TransformListener`**. Antes de continuar, el lector debería poder explicar su propósito y reconocer los siguientes puntos:
+
+- **Qué representa:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se configura:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se utiliza:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se verifica:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+
 <a id="7-tiempo-en-tf2"></a>
 
 # 7. Tiempo en TF2
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [tf2 time travel tutorial](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Time-Travel-With-Tf2-Py.html) — Consultas de transformaciones en distintos instantes.
 
+
+- [ROS 2 Documentation — Iron](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Tf2-Main.html) — Referencia oficial/complementaria para situar este apartado en ROS 2 Iron.
+- [ROS 2 Tutorials — Iron](https://docs.ros.org/en/iron/p/tf2/) — Referencia oficial/complementaria para situar este apartado en ROS 2 Iron.
+
+## 🧠 Mapa del apartado 7
+
+```mermaid
+flowchart LR
+    S7["7. Tiempo en TF2"]
+    S7 --> S7_1["Frames"]
+    S7 --> S7_2["Broadcasters"]
+    S7 --> S7_3["Buffer"]
+    S7 --> S7_4["Tiempo"]
+```
 TF2 no guarda solo “la última matriz”. Mantiene un historial temporal de transformaciones dinámicas durante una ventana.
 
 Esto permite formular preguntas como:
@@ -260,14 +467,38 @@ El timestamp de los datos del sensor y el de TF deben considerarse conjuntamente
 
 ---
 
+
+## 📝 Mini resumen del apartado 7
+
+En este apartado se ha desarrollado **Tiempo en TF2**. Antes de continuar, el lector debería poder explicar su propósito y reconocer los siguientes puntos:
+
+- **Qué representa:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se configura:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se utiliza:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se verifica:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+
 <a id="8-herramientas-de-inspeccion"></a>
 
 # 8. Herramientas de inspección
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [tf2 tools](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Introduction-To-Tf2.html) — Herramientas de línea de comandos y visualización.
 
+
+- [ROS 2 Documentation — Iron](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Tf2-Main.html) — Referencia oficial/complementaria para situar este apartado en ROS 2 Iron.
+- [ROS 2 Tutorials — Iron](https://docs.ros.org/en/iron/p/tf2/) — Referencia oficial/complementaria para situar este apartado en ROS 2 Iron.
+
+## 🧠 Mapa del apartado 8
+
+```mermaid
+flowchart LR
+    S8["8. Herramientas de inspección"]
+    S8 --> S8_1["CLI"]
+    S8 --> S8_2["Inspección"]
+    S8 --> S8_3["Registro"]
+    S8 --> S8_4["Diagnóstico"]
+```
 Consultar una relación:
 
 ```bash
@@ -292,15 +523,38 @@ RViz2 permite activar el display **TF** y observar ejes y relaciones en 3D.
 
 ---
 
+
+## 📝 Mini resumen del apartado 8
+
+En este apartado se ha desarrollado **Herramientas de inspección**. Antes de continuar, el lector debería poder explicar su propósito y reconocer los siguientes puntos:
+
+- **Qué representa:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se configura:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se utiliza:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se verifica:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+
 <a id="9-convenciones-y-errores-habituales"></a>
 
 # 9. Convenciones y errores habituales
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [REP 103](https://www.ros.org/reps/rep-0103.html) — Unidades y convenciones de coordenadas.
 - [REP 105](https://www.ros.org/reps/rep-0105.html) — Frames estándar de robots móviles.
 
+
+- [ROS 2 Documentation — Iron](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Tf2-Main.html) — Referencia oficial/complementaria para situar este apartado en ROS 2 Iron.
+
+## 🧠 Mapa del apartado 9
+
+```mermaid
+flowchart LR
+    S9["9. Convenciones y errores habituales"]
+    S9 --> S9_1["Síntoma"]
+    S9 --> S9_2["Causa"]
+    S9 --> S9_3["Diagnóstico"]
+    S9 --> S9_4["Solución"]
+```
 | Problema | Causa típica |
 |---|---|
 | `Lookup would require extrapolation` | se consulta un tiempo fuera del buffer disponible |
@@ -320,14 +574,38 @@ No deben aplicarse de forma ciega: el significado de cada frame debe documentars
 
 ---
 
+
+## 📝 Mini resumen del apartado 9
+
+En este apartado se ha desarrollado **Convenciones y errores habituales**. Antes de continuar, el lector debería poder explicar su propósito y reconocer los siguientes puntos:
+
+- **Qué representa:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se configura:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se utiliza:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se verifica:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+
 <a id="10-ejemplo-futuro-del-repositorio"></a>
 
 # 10. Ejemplo futuro del repositorio
 
-## Bibliografía y enlaces de interés
+## 📚 Bibliografía y enlaces de interés
 
 - [tf2 tutorials — Iron](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Tf2-Main.html) — Secuencia completa de tutoriales oficiales.
 
+
+- [ROS 2 Tutorials — Iron](https://docs.ros.org/en/iron/p/tf2/) — Referencia oficial/complementaria para situar este apartado en ROS 2 Iron.
+- [ROS 2 Concepts / referencia complementaria](https://www.ros.org/reps/rep-0105.html) — Referencia oficial/complementaria para situar este apartado en ROS 2 Iron.
+
+## 🧠 Mapa del apartado 10
+
+```mermaid
+flowchart LR
+    S10["10. Ejemplo futuro del repositorio"]
+    S10 --> S10_1["Concepto"]
+    S10 --> S10_2["Configuración"]
+    S10 --> S10_3["Ejecución"]
+    S10 --> S10_4["Verificación"]
+```
 El repositorio todavía no contiene un ejemplo TF2 propio. En la segunda fase se añadirá un ejemplo diseñado para conectar esta hoja con el resto de la wiki.
 
 ### Requisitos del ejemplo futuro
@@ -354,6 +632,64 @@ El repositorio todavía no contiene un ejemplo TF2 propio. En la segunda fase se
 | [Herramientas](https://github.com/IvanCS-Chenfu/ROS2/wiki/Herramientas-e-Inspeccion) | RViz, CLI y diagnóstico |
 
 ---
+
+---
+
+## 📝 Mini resumen del apartado 10
+
+En este apartado se ha desarrollado **Ejemplo futuro del repositorio**. Antes de continuar, el lector debería poder explicar su propósito y reconocer los siguientes puntos:
+
+- **Qué representa:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se configura:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se utiliza:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+- **Cómo se verifica:** forma parte de los elementos que deben entenderse y comprobarse en este apartado.
+
+<a id="conexion-proyecto-final"></a>
+
+
+# 11. Conexión con el futuro robot diferencial
+
+## 📚 Bibliografía y enlaces de interés
+
+- [REP 105](https://www.ros.org/reps/rep-0105.html)
+- [tf2 tutorials](https://docs.ros.org/en/iron/Tutorials/Intermediate/Tf2/Tf2-Main.html)
+- [Proyecto Final ROS 2](https://github.com/IvanCS-Chenfu/ROS2/wiki/Proyecto-Final)
+
+## 🧠 Mapa del apartado 11
+
+```mermaid
+flowchart LR
+    MAP["map"] --> ODOM["odom"] --> BASE["base_link"]
+    BASE --> LASER["laser_link"]
+    BASE --> CAM["camera_link"]
+    GZ["Gazebo"] --> ODOM
+    GZ --> BASE
+```
+
+Cuando el Proyecto Final se implemente, TF2 será uno de los mejores puntos para conectar ROS 2 con Gazebo de forma visual. La wiki no inventa ahora código de broadcaster/listener: define únicamente los requisitos que deberá cumplir el ejemplo futuro.
+
+### Requisitos previstos
+
+- relación coherente entre `odom` y `base_link`;
+- transforms estáticos para sensores fijos;
+- timestamps correctos;
+- `tf2_echo` y `view_frames` como pruebas mínimas;
+- visualización en RViz;
+- explicación matemática referenciada a la wiki de Métodos Matemáticos, sin duplicarla.
+
+### ⚠️ Errores comunes que deberá validar el futuro ejemplo
+
+| Error | Consecuencia |
+|---|---|
+| invertir padre/hijo | transformaciones con semántica incorrecta |
+| publicar el mismo child desde dos fuentes | árbol inconsistente/conflictos |
+| timestamp antiguo o cero cuando no corresponde | extrapolation errors |
+| confundir pose de un objeto con relación entre frames | diseño conceptual incorrecto |
+| duplicar toda la teoría de matrices en ROS 2 | documentación redundante |
+
+## 📝 Mini resumen del apartado 11
+
+TF2 debe enseñarse como infraestructura temporal de frames. Gazebo hará visible su resultado, mientras Métodos Matemáticos seguirá siendo la fuente canónica de la teoría geométrica.
 
 [⬆️ Volver al índice](#indice)  
 [⬅️ Página anterior — Herramientas e Inspección](https://github.com/IvanCS-Chenfu/ROS2/wiki/Herramientas-e-Inspeccion)  

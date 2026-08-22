@@ -1,5 +1,5 @@
 # Acciones
 
-Esta hoja se ha integrado en **Comunicación en ROS 2**.
+> Esta página se conserva únicamente por **compatibilidad con enlaces antiguos**.
 
-➡️ **[Comunicación en ROS 2 → Acciones](https://github.com/IvanCS-Chenfu/ROS2/wiki/Comunicacion-en-ROS2#5-acciones)**
+[➡️ Ir a Actions](https://github.com/IvanCS-Chenfu/ROS2/wiki/Comunicacion-en-ROS2-(3)#5-actions)
